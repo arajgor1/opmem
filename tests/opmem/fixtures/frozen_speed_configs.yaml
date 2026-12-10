@@ -1,0 +1,13 @@
+# Frozen fast-design configurations of the speed test (tagged speed-freeze, 2026-12-08), copied verbatim for tests.
+# FAST-B B5 is alpha 1's `fast`; the tests check that FastConfig with alpha-1 knobs reproduces it exactly.
+FAST-A:
+  config_id: A1
+  config: {n_candidates: 6, read_batch: 3, fault_limit: 0, hop_limit: 2, evidence_cap: 10, notes: false, read_max_tokens: 512}
+FAST-B:
+  config_id: B5
+  config: {n_candidates: 10, read_batch: 5, fault_limit: 6, hop_limit: 2, evidence_cap: 11, notes: true, read_max_tokens: 2048}
+FAST-B-lex:
+  derived_from: FAST-B
+  config_id: B5
+  config: {n_candidates: 10, read_batch: 5, fault_limit: 6, hop_limit: 2, evidence_cap: 11, notes: false, read_max_tokens: 2048}
+write_time_prompt_version: write-v2

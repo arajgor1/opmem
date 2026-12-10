@@ -1,0 +1,240 @@
+{
+ "lex": {
+  "calls": [
+   [
+    [
+     {
+      "content": "You answer a question about a long conversation history (a user's past chat sessions with an AI assistant; \"I\" and \"my\" in the question refer to the user). You see excerpts of that history, each with its session date. Use only these excerpts.\nThe question is asked on 2023/08/01.\nWhen statements conflict, the most recent one is what holds now. For questions about time, work from the session dates.\nIf the excerpts do not contain the information needed, say that the history does not mention it.\nAnswer concisely. For counting, listing or date arithmetic, first list the relevant facts in one or two short lines, then give the answer.\nIf the excerpts do not contain what you need, add a last line \"MISSING: <the one name or thing you would look up>\".",
+      "role": "system"
+     },
+     {
+      "content": "History excerpts:\n\n<excerpt id=\"0\" date=\"2023/05/01\" session=\"S1\">\nI bought a Zorblax today at the market.\n</excerpt>\n\n<excerpt id=\"1\" date=\"2023/05/01\" session=\"S1\">\nThe Zorblax costs 40 dollars.\n</excerpt>\n\n<excerpt id=\"2\" date=\"2023/05/02\" session=\"S2\">\nWeather is nice in Lisbon.\n</excerpt>\n\n<excerpt id=\"3\" date=\"2023/05/02\" session=\"S2\">\nLisbon trip planning for summer.\n</excerpt>\n\n<excerpt id=\"4\" date=\"2023/05/03\" session=\"S3\">\nMy cat Mittens sleeps a lot.\n</excerpt>\n\n<excerpt id=\"5\" date=\"2023/05/03\" session=\"S3\">\nMittens ate fish.\n</excerpt>\n\n<excerpt id=\"6\" date=\"2023/05/04\" session=\"S4\">\nI returned the Zorblax to Quentin Store.\n</excerpt>\n\n<excerpt id=\"7\" date=\"2023/05/04\" session=\"S4\">\nQuentin Store gave a refund of 40 dollars.\n</excerpt>\n\n<excerpt id=\"8\" date=\"2023/06/01\" session=\"S5\">\nFiller talk number 0 about gardening.\n</excerpt>\n\n<excerpt id=\"9\" date=\"2023/06/01\" session=\"S5\">\nMore filler chatter 0 about bread.\n</excerpt>\n\n<excerpt id=\"10\" date=\"2023/06/02\" session=\"S6\">\nFiller talk number 1 about gardening.\n</excerpt>\n\nQuestion: What Zorblax did I buy at the market?",
+      "role": "user"
+     }
+    ],
+    2048,
+    "answer"
+   ]
+  ],
+  "result": {
+   "evidence_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "fallback": false,
+   "fault_ids": [],
+   "missing": "",
+   "notes_shown": [],
+   "pins": [],
+   "pins_rejected": 0,
+   "prediction": "lexical answer",
+   "second_call_used": false,
+   "seed_ids": [
+    0,
+    6,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ "missing_second": {
+  "calls": [
+   [
+    [
+     {
+      "content": "You answer a question about a long conversation history (a user's past chat sessions with an AI assistant; \"I\" and \"my\" in the question refer to the user). You see excerpts of that history, each with its session date. Use only these excerpts.\nThe question is asked on 2023/08/01.\nWhen statements conflict, the most recent one is what holds now. For questions about time, work from the session dates.\nIf the excerpts do not contain the information needed, say that the history does not mention it.\nAnswer concisely. For counting, listing or date arithmetic, first list the relevant facts in one or two short lines, then give the answer.\nIf the excerpts do not contain what you need, add a last line \"MISSING: <the one name or thing you would look up>\".",
+      "role": "system"
+     },
+     {
+      "content": "History excerpts:\n\n<excerpt id=\"0\" date=\"2023/05/01\" session=\"S1\">\nI bought a Zorblax today at the market.\n</excerpt>\n\n<excerpt id=\"1\" date=\"2023/05/01\" session=\"S1\">\nThe Zorblax costs 40 dollars.\n</excerpt>\n\n<excerpt id=\"2\" date=\"2023/05/02\" session=\"S2\">\nWeather is nice in Lisbon.\n</excerpt>\n\n<excerpt id=\"3\" date=\"2023/05/02\" session=\"S2\">\nLisbon trip planning for summer.\n</excerpt>\n\n<excerpt id=\"4\" date=\"2023/05/03\" session=\"S3\">\nMy cat Mittens sleeps a lot.\n</excerpt>\n\n<excerpt id=\"5\" date=\"2023/05/03\" session=\"S3\">\nMittens ate fish.\n</excerpt>\n\n<excerpt id=\"6\" date=\"2023/05/04\" session=\"S4\">\nI returned the Zorblax to Quentin Store.\n</excerpt>\n\n<excerpt id=\"7\" date=\"2023/05/04\" session=\"S4\">\nQuentin Store gave a refund of 40 dollars.\n</excerpt>\n\nSession notes (written when the session was stored; check them against the excerpts):\n- (S1, 2023/05/01) Note for S1: I bought a Zorblax today at th\n- (S4, 2023/05/04) Note for S4: I returned the Zorblax to Quen\n\nQuestion: What Zorblax did I buy at the market?",
+      "role": "user"
+     }
+    ],
+    2048,
+    "answer"
+   ],
+   [
+    [
+     {
+      "content": "You answer a question about a long conversation history (a user's past chat sessions with an AI assistant; \"I\" and \"my\" in the question refer to the user). You see excerpts of that history, each with its session date. Use only these excerpts.\nThe question is asked on 2023/08/01.\nWhen statements conflict, the most recent one is what holds now. For questions about time, work from the session dates.\nIf the excerpts do not contain the information needed, say that the history does not mention it.\nAnswer concisely. For counting, listing or date arithmetic, first list the relevant facts in one or two short lines, then give the answer.\nIf the excerpts do not contain what you need, add a last line \"MISSING: <the one name or thing you would look up>\".",
+      "role": "system"
+     },
+     {
+      "content": "History excerpts:\n\n<excerpt id=\"0\" date=\"2023/05/01\" session=\"S1\">\nI bought a Zorblax today at the market.\n</excerpt>\n\n<excerpt id=\"1\" date=\"2023/05/01\" session=\"S1\">\nThe Zorblax costs 40 dollars.\n</excerpt>\n\n<excerpt id=\"2\" date=\"2023/05/02\" session=\"S2\">\nWeather is nice in Lisbon.\n</excerpt>\n\n<excerpt id=\"3\" date=\"2023/05/02\" session=\"S2\">\nLisbon trip planning for summer.\n</excerpt>\n\n<excerpt id=\"4\" date=\"2023/05/03\" session=\"S3\">\nMy cat Mittens sleeps a lot.\n</excerpt>\n\n<excerpt id=\"5\" date=\"2023/05/03\" session=\"S3\">\nMittens ate fish.\n</excerpt>\n\n<excerpt id=\"6\" date=\"2023/05/04\" session=\"S4\">\nI returned the Zorblax to Quentin Store.\n</excerpt>\n\n<excerpt id=\"7\" date=\"2023/05/04\" session=\"S4\">\nQuentin Store gave a refund of 40 dollars.\n</excerpt>\n\n<excerpt id=\"24\" date=\"2023/07/01\" session=\"S13\">\nQuantaro invoice arrived today.\n</excerpt>\n\n<excerpt id=\"25\" date=\"2023/07/01\" session=\"S13\">\nQuantaro was paid.\n</excerpt>\n\nSession notes (written when the session was stored; check them against the excerpts):\n- (S1, 2023/05/01) Note for S1: I bought a Zorblax today at th\n- (S4, 2023/05/04) Note for S4: I returned the Zorblax to Quen\n\nQuestion: What Zorblax did I buy at the market?",
+      "role": "user"
+     }
+    ],
+    2048,
+    "answer"
+   ]
+  ],
+  "result": {
+   "evidence_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    24,
+    25
+   ],
+   "fallback": false,
+   "fault_ids": [],
+   "missing": "Quantaro",
+   "notes_shown": [
+    0,
+    1
+   ],
+   "pins": [],
+   "pins_rejected": 0,
+   "prediction": "Paid.",
+   "second_call_used": true,
+   "seed_ids": [
+    0,
+    6,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  }
+ },
+ "only_missing": {
+  "calls": [
+   [
+    [
+     {
+      "content": "You answer a question about a long conversation history (a user's past chat sessions with an AI assistant; \"I\" and \"my\" in the question refer to the user). You see excerpts of that history, each with its session date. Use only these excerpts.\nThe question is asked on 2023/08/01.\nWhen statements conflict, the most recent one is what holds now. For questions about time, work from the session dates.\nIf the excerpts do not contain the information needed, say that the history does not mention it.\nAnswer concisely. For counting, listing or date arithmetic, first list the relevant facts in one or two short lines, then give the answer.\nIf the excerpts do not contain what you need, add a last line \"MISSING: <the one name or thing you would look up>\".",
+      "role": "system"
+     },
+     {
+      "content": "History excerpts:\n\n<excerpt id=\"0\" date=\"2023/05/01\" session=\"S1\">\nI bought a Zorblax today at the market.\n</excerpt>\n\n<excerpt id=\"1\" date=\"2023/05/01\" session=\"S1\">\nThe Zorblax costs 40 dollars.\n</excerpt>\n\n<excerpt id=\"2\" date=\"2023/05/02\" session=\"S2\">\nWeather is nice in Lisbon.\n</excerpt>\n\n<excerpt id=\"3\" date=\"2023/05/02\" session=\"S2\">\nLisbon trip planning for summer.\n</excerpt>\n\n<excerpt id=\"4\" date=\"2023/05/03\" session=\"S3\">\nMy cat Mittens sleeps a lot.\n</excerpt>\n\n<excerpt id=\"5\" date=\"2023/05/03\" session=\"S3\">\nMittens ate fish.\n</excerpt>\n\n<excerpt id=\"6\" date=\"2023/05/04\" session=\"S4\">\nI returned the Zorblax to Quentin Store.\n</excerpt>\n\n<excerpt id=\"7\" date=\"2023/05/04\" session=\"S4\">\nQuentin Store gave a refund of 40 dollars.\n</excerpt>\n\nSession notes (written when the session was stored; check them against the excerpts):\n- (S1, 2023/05/01) Note for S1: I bought a Zorblax today at th\n- (S4, 2023/05/04) Note for S4: I returned the Zorblax to Quen\n\nQuestion: What Zorblax did I buy at the market?",
+      "role": "user"
+     }
+    ],
+    2048,
+    "answer"
+   ],
+   [
+    [
+     {
+      "content": "You answer a question about a long conversation history (a user's past chat sessions with an AI assistant; \"I\" and \"my\" in the question refer to the user). You see excerpts of that history, each with its session date. Use only these excerpts.\nThe question is asked on 2023/08/01.\nWhen statements conflict, the most recent one is what holds now. For questions about time, work from the session dates.\nIf the excerpts do not contain the information needed, say that the history does not mention it.\nAnswer concisely. For counting, listing or date arithmetic, first list the relevant facts in one or two short lines, then give the answer.\nIf the excerpts do not contain what you need, add a last line \"MISSING: <the one name or thing you would look up>\".",
+      "role": "system"
+     },
+     {
+      "content": "History excerpts:\n\n<excerpt id=\"0\" date=\"2023/05/01\" session=\"S1\">\nI bought a Zorblax today at the market.\n</excerpt>\n\n<excerpt id=\"1\" date=\"2023/05/01\" session=\"S1\">\nThe Zorblax costs 40 dollars.\n</excerpt>\n\n<excerpt id=\"2\" date=\"2023/05/02\" session=\"S2\">\nWeather is nice in Lisbon.\n</excerpt>\n\n<excerpt id=\"3\" date=\"2023/05/02\" session=\"S2\">\nLisbon trip planning for summer.\n</excerpt>\n\n<excerpt id=\"4\" date=\"2023/05/03\" session=\"S3\">\nMy cat Mittens sleeps a lot.\n</excerpt>\n\n<excerpt id=\"5\" date=\"2023/05/03\" session=\"S3\">\nMittens ate fish.\n</excerpt>\n\n<excerpt id=\"6\" date=\"2023/05/04\" session=\"S4\">\nI returned the Zorblax to Quentin Store.\n</excerpt>\n\n<excerpt id=\"7\" date=\"2023/05/04\" session=\"S4\">\nQuentin Store gave a refund of 40 dollars.\n</excerpt>\n\n<excerpt id=\"24\" date=\"2023/07/01\" session=\"S13\">\nQuantaro invoice arrived today.\n</excerpt>\n\n<excerpt id=\"25\" date=\"2023/07/01\" session=\"S13\">\nQuantaro was paid.\n</excerpt>\n\nSession notes (written when the session was stored; check them against the excerpts):\n- (S1, 2023/05/01) Note for S1: I bought a Zorblax today at th\n- (S4, 2023/05/04) Note for S4: I returned the Zorblax to Quen\n\nQuestion: What Zorblax did I buy at the market?",
+      "role": "user"
+     }
+    ],
+    2048,
+    "answer"
+   ]
+  ],
+  "result": {
+   "evidence_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    24,
+    25
+   ],
+   "fallback": false,
+   "fault_ids": [],
+   "missing": "Quantaro",
+   "notes_shown": [
+    0,
+    1
+   ],
+   "pins": [],
+   "pins_rejected": 0,
+   "prediction": "Paid.",
+   "second_call_used": true,
+   "seed_ids": [
+    0,
+    6,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  }
+ },
+ "plain": {
+  "calls": [
+   [
+    [
+     {
+      "content": "You answer a question about a long conversation history (a user's past chat sessions with an AI assistant; \"I\" and \"my\" in the question refer to the user). You see excerpts of that history, each with its session date. Use only these excerpts.\nThe question is asked on 2023/08/01.\nWhen statements conflict, the most recent one is what holds now. For questions about time, work from the session dates.\nIf the excerpts do not contain the information needed, say that the history does not mention it.\nAnswer concisely. For counting, listing or date arithmetic, first list the relevant facts in one or two short lines, then give the answer.\nIf the excerpts do not contain what you need, add a last line \"MISSING: <the one name or thing you would look up>\".",
+      "role": "system"
+     },
+     {
+      "content": "History excerpts:\n\n<excerpt id=\"0\" date=\"2023/05/01\" session=\"S1\">\nI bought a Zorblax today at the market.\n</excerpt>\n\n<excerpt id=\"1\" date=\"2023/05/01\" session=\"S1\">\nThe Zorblax costs 40 dollars.\n</excerpt>\n\n<excerpt id=\"2\" date=\"2023/05/02\" session=\"S2\">\nWeather is nice in Lisbon.\n</excerpt>\n\n<excerpt id=\"3\" date=\"2023/05/02\" session=\"S2\">\nLisbon trip planning for summer.\n</excerpt>\n\n<excerpt id=\"4\" date=\"2023/05/03\" session=\"S3\">\nMy cat Mittens sleeps a lot.\n</excerpt>\n\n<excerpt id=\"5\" date=\"2023/05/03\" session=\"S3\">\nMittens ate fish.\n</excerpt>\n\n<excerpt id=\"6\" date=\"2023/05/04\" session=\"S4\">\nI returned the Zorblax to Quentin Store.\n</excerpt>\n\n<excerpt id=\"7\" date=\"2023/05/04\" session=\"S4\">\nQuentin Store gave a refund of 40 dollars.\n</excerpt>\n\nSession notes (written when the session was stored; check them against the excerpts):\n- (S1, 2023/05/01) Note for S1: I bought a Zorblax today at th\n- (S4, 2023/05/04) Note for S4: I returned the Zorblax to Quen\n\nQuestion: What Zorblax did I buy at the market?",
+      "role": "user"
+     }
+    ],
+    2048,
+    "answer"
+   ]
+  ],
+  "result": {
+   "evidence_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fallback": false,
+   "fault_ids": [],
+   "missing": "",
+   "notes_shown": [
+    0,
+    1
+   ],
+   "pins": [],
+   "pins_rejected": 0,
+   "prediction": "The Zorblax.",
+   "second_call_used": false,
+   "seed_ids": [
+    0,
+    6,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  }
+ }
+}
