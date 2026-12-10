@@ -76,11 +76,31 @@ design and was not better than `fast`. `deep` matched RAG's accuracy at about 4 
 
 With a small model the gap over RAG is smaller than with DeepSeek (+12 against +24 on these same 100 questions).
 
+### The shipped package, all modes (DeepSeek V4.1 Flash, 300 LoCoMo questions)
+
+The same 300 LoCoMo questions (conversations 4 to 10, a 300-question sample stratified by category, seed 0) run through the shipped package with DeepSeek
+V4.1 Flash writing notes and answering, primary judge, 95% CI, one question at a time.
+
+| Mode | Accuracy | Cross judge | Calls per question | Cost per question (list) | p50 | p95 |
+|---|---|---|---|---|---|---|
+| **`fast`** | **88.3 [84.7, 92.0]** | 89.3 | 1.08 | $0.000192 | 1.18 s | 2.61 s |
+| `fast-max` | 86.7 [82.7, 90.3] | 87.7 | 1.08 | $0.000247 | 0.96 s | 2.35 s |
+| `deep` | 80.0 [75.3, 84.3] | 82.3 | 4.56 | $0.000363 | 4.06 s | 11.24 s |
+| Lexical fallback (no model at write time) | 75.7 [70.7, 80.3] | 79.0 | 1.15 | $0.000125 | 0.76 s | 2.13 s |
+| RAG baseline | 75.0 [70.0, 79.7] | 76.7 | 1.00 | $0.000096 | 0.72 s | 1.29 s |
+
+Paired against `fast` on the same questions: `fast-max` -1.7 [-4.3, +0.7], not significant, at 1.3 times the cost; `deep`
+-8.3 [-12.3, -4.3], significant; the lexical fallback -12.7 [-17.0, -8.7], significant, and it is level with RAG (+0.7
+[-2.0, +3.3]). `fast-max` and `deep` match the research harness on the same ids within noise (-2.3 [-5.3, +0.3] and -1.0
+[-3.7, +1.7]). Two cautions: these three rows ran while the model endpoint was rate-limiting and were re-run with
+backoff, so the latencies of all three are approximate, and their calls logs hold repeated write calls from the re-runs (one clean
+write of the history is about 1.02 calls per session for `fast-max` and 1.01 for `deep`). Details:
+[BENCHMARKS.md](BENCHMARKS.md) and [evaluation/results/product_scorecard/](../evaluation/results/product_scorecard/PRODUCT_SCORECARD.md).
+
 ### Not measured yet
 
-- The lexical fallback (FAST-B-lex): not measured yet on the shipped package code.
-- `fast-max` and `deep` on the shipped package code with DeepSeek. The numbers above come from the research runs. The
-  package's own `fast` was checked against them on the same questions; see [BENCHMARKS.md](BENCHMARKS.md).
+- `fast-max`, `deep` and the lexical fallback on LongMemEval or BEAM with the shipped package. They were measured on
+  LoCoMo only (above); the LongMemEval and BEAM numbers for `fast-max` and `deep` come from the research runs.
 
 ## Choosing
 

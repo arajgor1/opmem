@@ -109,8 +109,8 @@ and other clients, see [docs/INSTALL.md](docs/INSTALL.md).
 |---|---|---|
 | `search` / `recall` | exact quotes from hybrid search (embeddings + keywords, expanded through shared names), plus ranked notes in `recall`; no model | stable |
 | `ask(mode="fast")` | the 30 notes ranked for the question + quotes → one answer call (rarely a second) | default |
-| `ask(mode="fast-max")` | fast plus the notes of the sessions it read | experimental: costlier, not significantly more accurate in our runs |
-| `ask(mode="deep")` | reads more pages over several steps | experimental: slower and, in our runs, less accurate than `fast` |
+| `ask(mode="fast-max")` | fast plus the notes of the sessions it read | experimental: costlier and not more accurate than `fast` (-1.7 on LoCoMo 300, not significant) |
+| `ask(mode="deep")` | reads more pages over several steps | experimental: slower and less accurate than `fast` (-8.3 on LoCoMo 300, significant) |
 
 Without save-time notes (no model when the text was saved), `fast` falls back to its lexical variant. Details and
 measured numbers: [docs/MODES.md](docs/MODES.md).
@@ -187,6 +187,7 @@ The Claude Code path's `notes_limit` default of 30 was set after measuring 10 vs
 - **Abstention:** on BEAM, OPM answers some questions it should decline (63.6 vs RAG's 80.0 on that category).
 - **Dates via MCP:** `remember` takes no timestamp; it stores the time of the call. When importing old conversations, put
   the date in the text, or use the library's `Memory.add(..., timestamp=...)`.
+- **No save-time notes:** without a model at write time, `fast` falls back to a lexical design that scored 75.7 vs 88.3 on LoCoMo 300 (about RAG's level).
 - **Single-user and local:** one SQLite file and no server. Concurrent writers across processes are not a target yet.
 - **Benchmarks:** one run per question with LLM judges. Smaller answer models gain less than strong ones.
 - **Alpha:** the API and the store schema may change; stores are migrated forward automatically.

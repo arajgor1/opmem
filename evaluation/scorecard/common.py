@@ -31,6 +31,22 @@ from typing import Any, Callable, Iterable
 BENCH_ALIASES = {"lme": "longmemeval", "longmemeval": "longmemeval", "locomo": "locomo"}
 
 
+RETRY_BACKOFF_S = (2, 4, 8, 16, 30)       # seconds before retry 1, 2, ...; the last value repeats
+sleep = time.sleep                         # module-level so tests can patch it
+
+
+def rate_retries() -> int:
+    """SC_RATE_RETRIES: how often a RateLimitError is retried (default 0 = never). Invalid values raise DriverError."""
+    raw = os.environ.get("SC_RATE_RETRIES", "0").strip() or "0"
+    try:
+        n = int(raw)
+    except ValueError:
+        n = -1
+    if n < 0:
+        raise DriverError(f"SC_RATE_RETRIES must be an integer >= 0, got {raw!r}")
+    return n
+
+
 class SpendCapReached(RuntimeError):
     """A call would take the driver's logged spend past --max-usd; nothing further is called."""
 
@@ -103,6 +119,7 @@ class SpendTracker:
 
 
 def make_tracker(max_usd: float, out: str | Path, calls_log: str | Path) -> SpendTracker:
+    rate_retries()                                  # fail at startup on an invalid SC_RATE_RETRIES
     return SpendTracker(max_usd, max(rows_spent(out), calls_spent(calls_log)))
 
 
@@ -119,17 +136,29 @@ class LoggedChat:
         return self.price.usd(chars / 3, max_tokens)
 
     def chat(self, messages: list[dict], max_tokens: int, *, role: str = ""):
+        """One logged call. With SC_RATE_RETRIES=N a RateLimitError is retried up to N times; every attempt is reserved
+        against the cap, logged (retried attempts carry `retry`: k) and charged like any failed call."""
+        retries = rate_retries()
+        for k in range(retries + 1):
+            try:
+                return self._attempt(messages, max_tokens, role, k)
+            except Exception as e:
+                if type(e).__name__ != "RateLimitError" or k >= retries:
+                    raise
+                sleep(RETRY_BACKOFF_S[min(k, len(RETRY_BACKOFF_S) - 1)])
+
+    def _attempt(self, messages: list[dict], max_tokens: int, role: str, k: int):
         res = self.reservation(messages, max_tokens)
         self.tracker.reserve(res)
         cid = uuid.uuid4().hex
         self._emit({"call_id": cid, "state": "pending", "label": self.label, "role": role, "usd": res,
-                    "usd_source": "reserved"})
+                    "usd_source": "reserved", **({"retry": k} if k else {})})
         t0 = time.perf_counter()
         try:
             r = self.inner.chat(messages, max_tokens, role=role)
         except Exception as e:
             self.tracker.settle(res, res)
-            self._done(cid, role, t0, time.perf_counter(), 0, 0, False, res, "reserved", type(e).__name__)
+            self._done(cid, role, t0, time.perf_counter(), 0, 0, False, res, "reserved", type(e).__name__, k)
             raise
         reported = getattr(r, "cost", None)             # the endpoint's own cost (OpenRouter usage.cost), if exposed
         if r.cached:
@@ -139,16 +168,17 @@ class LoggedChat:
         else:
             usd, src = self.price.usd(r.tokens_in, r.tokens_out), "list"
         self.tracker.settle(res, usd)
-        self._done(cid, role, r.t_start, r.t_end, r.tokens_in, r.tokens_out, bool(r.cached), usd, src, None)
+        self._done(cid, role, r.t_start, r.t_end, r.tokens_in, r.tokens_out, bool(r.cached), usd, src, None, k)
         return r
 
     def _emit(self, rec: dict) -> None:
         if self.sink:
             self.sink(rec)
 
-    def _done(self, cid, role, t0, t1, tin, tout, cached, usd, src, error) -> None:
+    def _done(self, cid, role, t0, t1, tin, tout, cached, usd, src, error, retry: int = 0) -> None:
         rec = {"call_id": cid, "state": "done", "label": self.label, "role": role, "t_start": t0, "t_end": t1,
-               "tokens_in": tin, "tokens_out": tout, "cached": cached, "usd": usd, "usd_source": src, "error": error}
+               "tokens_in": tin, "tokens_out": tout, "cached": cached, "usd": usd, "usd_source": src, "error": error,
+               **({"retry": retry} if retry else {})}
         self.calls.append(rec)
         self._emit(rec)
 

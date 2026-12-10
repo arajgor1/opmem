@@ -106,6 +106,15 @@ Notes on the rows:
 - Cost scales with the history: LongMemEval histories are about 50 sessions per question, so a 100-question `fast` run makes
   thousands of write calls. Estimate from the first rows, then set `--max-usd` with headroom.
 
+## Rate limits
+
+Set `SC_RATE_RETRIES=N` (an integer, default 0 = no retries) to retry a call that fails with a `RateLimitError` up to N
+times, waiting 2, 4, 8, 16, then 30 s between attempts. Other errors are never retried. Every attempt is reserved against
+`--max-usd`, written to the calls log (retried attempts carry `"retry": k`) and charged like any failed call (its
+reservation), so the cap holds across retries and a cap reached mid-retry stops the run cleanly. An invalid value stops the
+run at startup. Latencies measured with retries include the backoff waits and are approximate. Our fast-max, deep and
+lexical LoCoMo rows were produced with an earlier local version of the same rule (`RateLimitError` only, up to 6 retries, waits of 5, 10, 20, 40, 60 and 60 s, every attempt reserved, logged and charged, but without a `retry` tag in the calls log); the released option uses the shorter waits above.
+
 ## Judging and comparing
 
 ```

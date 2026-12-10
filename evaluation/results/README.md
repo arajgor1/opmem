@@ -30,16 +30,16 @@ files are provided for non-commercial research verification, in line with LoCoMo
 | `sota_freeze_v1/beam.labels.jsonl` | 2,800 rows: 700 BEAM-1M questions x {OPM, FAST-B, OPM-R, RAG}; `score_primary`, `score_cross` (rubric score 0 to 1, Kendall-tau score for event ordering), calls, tokens | same, the benchmark authors' judge prompt | 2026-12-09 |
 | `sota_freeze_v1/latency_lme.metrics.jsonl`, `latency_locomo.metrics.jsonl` | The latency run: 50 LongMemEval held-out and 50 LoCoMo conv 4-10 questions, uncached, concurrency 1, systems asked in a seeded order. `latency_s`, `search_s`, calls, tokens. | same | 2026-12-09 |
 | `product_scorecard/PRODUCT_SCORECARD.md`, `scorecard.json` | The product parity scorecard: one row per mode, every cell tagged with its source, paired contrasts | The shipped package run with DeepSeek V4.1 Flash on wheel code-tree `e35fd84e...` (identical to the measured alpha-2 code `c47d56ba...`, which the release matches apart from comments and docstrings, except the MCP `recall` default). Judges: Qwen3.8 Flash and DeepSeek. | 2026-12-10 |
-| `product_scorecard/items.<bench>.<mode>.jsonl` | Per item: labels (primary and cross), calls, tokens, dollars (reported and list price), latency. `locomo`: conv 4-10, 300 questions sampled stratified by category (seed 0), modes `fast`, `rag`, `recall-only@10`, `recall-only@30` (Claude Haiku 5.5 as the host). `lme`: the 100 speed-test questions, modes `fast`, `rag`. | same | 2026-12-10 |
-| `product_scorecard/writes.jsonl` | Per conversation (LoCoMo) or question haystack (LongMemEval) write statistics: sessions, write calls, tokens, dollars, seconds, notes, SQLite bytes, history tokens | same | 2026-12-10 |
+| `product_scorecard/items.<bench>.<mode>.jsonl` | Per item: labels (primary and cross), calls, tokens, dollars (reported and list price), latency. `locomo`: conv 4-10, 300 questions sampled stratified by category (seed 0), modes `fast`, `fast-max`, `deep`, `lexical`, `rag`, `recall-only@10`, `recall-only@30` (Claude Haiku 5.5 as the host). The `fast-max`, `deep` and `lexical` rows are the last successful row per question after re-runs that retried provider rate-limit errors. `lme`: the 100 speed-test questions, modes `fast`, `rag`. | same | 2026-12-10 |
+| `product_scorecard/writes.jsonl` | Per conversation (LoCoMo) or question haystack (LongMemEval) write statistics from each unit's last write record (the calls-log totals, which include repeated writes from re-runs, are in `product_scorecard/scorecard.json`): sessions, write calls, tokens, dollars, seconds, notes, SQLite bytes, history tokens | same | 2026-12-10 |
 | `gemma_l4_recheck/summary.md`, `scorecard.json`, `labels.jsonl` | Gemma 4 E4B on one L4: alpha-2 `fast`, `fast-max`, `deep`, alpha-1 `fast`, RAG on the 100 speed-test questions | vLLM serving on one rented L4, Qwen3-30B-A3B judge (LongMemEval prompts) | 2026-12-10 |
 
 Research names to product modes: OPM = `fast`, OPM-max = `fast-max`, OPM-R = `deep`, FAST-B = alpha-1 `fast`.
 
 ## Not in this folder
 
-- `fast-max`, `deep` and the lexical fallback on the package scorecard: runs hit provider rate limits and have no
-  complete judged rows yet. They appear as `not measured yet`.
+- `fast-max`, `deep` and the lexical fallback on LongMemEval or BEAM with the shipped package: not run. They were measured on
+  LoCoMo (300 questions) only.
 - The research harness's per-item row files with predictions: they contain dataset-derived text and are not redistributed.
 
 ## Reading the files

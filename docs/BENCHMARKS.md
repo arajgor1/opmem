@@ -166,7 +166,34 @@ Source: [`product_scorecard/PRODUCT_SCORECARD.md`](../evaluation/results/product
 ## 4. Practical scorecard
 
 Calls, tokens, dollars, latency, write cost and storage per mode. Package rows are measured on the shipped code;
-research rows come from the research harness. "Not measured yet" means no complete judged rows exist; nothing is estimated.
+research rows come from the research harness. "Not measured" means no rows exist for that cell; nothing is estimated.
+
+### Package modes on the same 300 LoCoMo questions (DeepSeek V4.1 Flash)
+
+| Mode | Accuracy % [95% CI], primary | Cross judge | Paired against package `fast` | Paired against package RAG | Paired against the research harness, same ids |
+|---|---|---|---|---|---|
+| `fast` | 88.3 [84.7, 92.0] | 89.3 | | +13.3 [+9.3, +17.3] (42 / 2) | OPM: 0.0 [-3.0, +3.0] (10 / 10) |
+| `fast-max` | 86.7 [82.7, 90.3] | 87.7 | -1.7 [-4.3, +0.7] (5 / 10, p = 0.30) | +11.7 [+8.0, +15.7] (37 / 2) | OPM-max: -2.3 [-5.3, +0.3] (6 / 13, p = 0.17) |
+| `deep` | 80.0 [75.3, 84.3] | 82.3 | **-8.3 [-12.3, -4.3]** (7 / 32, p = 7.0e-05) | +5.0 [+1.7, +8.3] (21 / 6) | OPM-R: -1.0 [-3.7, +1.7] (7 / 10, p = 0.63) |
+| Lexical fallback (no model at write time) | 75.7 [70.7, 80.3] | 79.0 | **-12.7 [-17.0, -8.7]** (4 / 42, p = 5.1e-09) | +0.7 [-2.0, +3.3] (9 / 7, p = 0.80) | not applicable |
+| RAG | 75.0 [70.0, 79.7] | 76.7 | | | research RAG 76.0 |
+
+So on these questions `fast-max` is not more accurate than `fast` and costs more per question, `deep` is significantly less
+accurate and several times slower than `fast` (table below), and the lexical fallback is at RAG's level.
+Category accuracy (primary judge, multi-hop / temporal / open-domain / single-hop): `fast` 88.9 / 86.7 / 65.0 / 91.6;
+`fast-max` 81.5 / 85.0 / 55.0 / 92.8; `deep` 72.2 / 78.3 / 45.0 / 87.3; lexical 61.1 / 76.7 / 35.0 / 84.9; RAG 53.7 / 80.0 / 40.0 / 84.3.
+
+These three rows ran while the pinned DeepSeek endpoint was rate-limiting. The first attempts errored on many items; the
+re-runs retried rate-limit errors with backoff, using an earlier local version of the same rule: `RateLimitError` only, up to 6 retries, waits of 5, 10, 20, 40, 60 and 60 s, every attempt reserved, logged and charged, but without a `retry` tag in the calls log (see evaluation/README.md, "Rate limits"). The tables use the last successful row per question (300 rows, 0 errors). The latencies of all three rows
+therefore may include backoff waits and are approximate. The re-runs also rewrote whole conversations once per group, so
+their calls logs hold more write calls than sessions (`fast-max` 602 and `deep` 905 write calls for 202 sessions, including
+calls that errored and were retried). The write column below is the calls-log figure as measured; one clean pass costs
+1.020 (`fast-max`) and 1.010 (`deep`) calls per session. The whole package scorecard, judging included, cost $1.97.
+Sources: [`product_scorecard/PRODUCT_SCORECARD.md`](../evaluation/results/product_scorecard/PRODUCT_SCORECARD.md), [`items.locomo.fast-max.jsonl`](../evaluation/results/product_scorecard/items.locomo.fast-max.jsonl),
+[`items.locomo.deep.jsonl`](../evaluation/results/product_scorecard/items.locomo.deep.jsonl),
+[`items.locomo.lexical.jsonl`](../evaluation/results/product_scorecard/items.locomo.lexical.jsonl).
+
+### Cost, latency and writes
 
 | Mode | Benchmark | calls/q | input tokens/q | output tokens/q | $/q at list price | p50 / p95 s | write calls per session | write $/session (list) | storage per 1K history tokens | source |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -175,8 +202,13 @@ research rows come from the research harness. "Not measured yet" means no comple
 | RAG | LoCoMo 300 | 1.00 | 1,934 | 32 | $0.000096 | 0.72 / 1.29 | 0 | $0 | not measured | package |
 | RAG | LongMemEval 100 | 1.00 | 5,208 | 47 | $0.000247 | 0.95 / 2.09 | 0 | $0 | not measured | package |
 | Host path @30 | LoCoMo 300 | 1.00 (host model) | 4,748 | 387 | $0.000668 (Haiku list) | 2.17 / 4.14 | 1.000 (host model) | $0.000486 (Haiku list) | not measured | package, Haiku host |
-| `fast-max`, `deep`, lexical fallback | any | not measured yet | | | | | | | | |
+| `fast-max` | LoCoMo 300 | 1.08 | 5,149 | 57 | $0.000247 | 0.96 / 2.35 | 2.980 from the calls log (602 / 202); one clean pass 1.020 | $0.000407 (log) | 52.2 KB | package |
+| `deep` | LoCoMo 300 | 4.56 | 5,513 | 425 | $0.000363 | 4.06 / 11.24 | 4.480 from the calls log (905 / 202); one clean pass 1.010 | $0.000619 (log) | 52.2 KB | package |
+| Lexical fallback | LoCoMo 300 | 1.15 | 2,521 | 44 | $0.000125 | 0.76 / 2.13 | 0 (no model at write time) | $0 | 34.7 KB | package |
 | mem0 OSS SDK | LoCoMo 300 | 1.00 | 1,741 | 24 | $0.000085 | not measured | not measured | not measured | not measured | research, same ids |
+
+The `(log)` write costs for `fast-max` and `deep` count the tokens of successful write calls only; the calls logs also hold
+errored write attempts from the rate-limited re-runs (see the scorecard's disclosures).
 
 Provider-reported cost (cache discounts included) is lower than list price for DeepSeek: LoCoMo `fast` $0.000170 per
 question and $0.0261 to write all 202 sessions; LongMemEval `fast` $0.000210 per question. Writing takes one model call per
@@ -234,7 +266,7 @@ for 4,719 sessions (4,725 session parts plus 42 parse re-asks). Source: [`gemma_
   judges (for example GPT-4o), so absolute scores are not comparable with scores published under other judges.
 - **Research harness versus package.** The headline numbers (section 2) come from the research harness; the package was
   re-run on subsets (section 3) and agrees to within 1 point there. The package was not re-run on all 500 or all 1,540
-  questions with these judges, and the `fast-max`, `deep` and lexical-fallback modes are not yet measured on the package.
+  questions with these judges, and `fast-max`, `deep` and the lexical fallback were run on package code on LoCoMo only (300 questions), not on LongMemEval or BEAM.
 - **mem0.** The mem0 numbers are mem0's open-source SDK run by us under mem0's LoCoMo protocol with the same answer model
   and mem0's own answer prompt, not mem0's managed platform and not mem0's own reported numbers. Other memory systems were
   not run.
