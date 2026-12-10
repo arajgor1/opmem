@@ -1,0 +1,44 @@
+# Manual PyPI release via trusted publishing. DISABLED until the owner sets it up:
+#   1. Create the project on PyPI and add this repository and workflow (release.yml) as a trusted publisher,
+#      with environment name "pypi" (https://docs.pypi.org/trusted-publishers/).
+#   2. Create a GitHub environment named "pypi" (optionally with required reviewers).
+#   3. Set the repository variable PYPI_PUBLISHING_ENABLED to "true".
+#   4. Run this workflow by hand (Actions > Release > Run workflow).
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: ${{ vars.PYPI_PUBLISHING_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    if: ${{ vars.PYPI_PUBLISHING_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

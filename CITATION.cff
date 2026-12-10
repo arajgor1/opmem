@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OPM (Origin-Paged Memory)"
+type: software
+version: 0.1.0a2
+license: Apache-2.0
+repository-code: "https://github.com/OWNER/opmem"
+authors:
+  - family-names: Rajgor
+    given-names: Aaditya
+preferred-citation:
+  type: article
+  title: "Origin-Paged Memory"
+  authors:
+    - family-names: Rajgor
+      given-names: Aaditya
+  year: 2026
+  doi: "10.20944/preprints202611.1367.v1"
+  notes: "Preprint (Preprints.org), not peer reviewed."
