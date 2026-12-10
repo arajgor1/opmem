@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "opmem": {
+      "command": "opmem-mcp",
+      "args": ["--global"]
+    }
+  }
+}

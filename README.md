@@ -1,0 +1,230 @@
+# OPM (Origin-Paged Memory)
+
+**Long-term memory for AI apps and agents that keeps exact quotes, with receipts.**
+
+OPM stores everything verbatim, writes short notes when text is saved, and answers from the notes ranked for each question
+plus the exact stored quotes behind them. Every answer cites its quote, its source and its date. All of it lives in one
+local SQLite file. It works with any OpenAI-compatible model, or with no model at all. Its MCP server plugs it into
+Claude Code, Claude Desktop and Cursor.
+
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
+
+> Alpha (0.1.0a2). The package is `opmem`, the MCP command is `opmem-mcp`. The API may change before 1.0.
+
+## Why OPM
+
+Most memory layers summarize or extract "facts" when they save, so they have to guess what will matter later. OPM does
+not guess. It reads ahead and keeps everything:
+
+- **Origin pages.** Every conversation is stored word for word. Each answer is grounded in exact stored quotes, so you can
+  check it.
+- **Save-time notes.** When a session is saved, a model writes a few one-line notes about it and lists the names it
+  mentions (people, places, products, dates, numbers). Inside Claude Code, Claude writes them itself, so no extra key is
+  needed.
+- **Question-ranked notes.** At question time, `fast` mode ranks the stored notes for the question, takes the top 30,
+  follows them back to the exact quotes, and answers in about one model call.
+
+```mermaid
+flowchart LR
+  subgraph Write["add() / remember"]
+    T[conversation text] --> P[(origin pages:<br/>verbatim rounds)]
+    T --> N[save-time notes + names<br/>by a model or the host]
+    N --> I[(index: names, notes,<br/>embeddings, keywords)]
+    P --> I
+  end
+  subgraph Read["ask(mode='fast')"]
+    Q[question] --> R[rank notes for the question<br/>top 30]
+    Q --> S[hybrid search over pages]
+    R --> E[exact quotes behind<br/>notes and hits]
+    S --> E
+    E --> A[answer + citations<br/>quote, source, date]
+  end
+  I --> R
+  I --> S
+```
+
+How it works in detail: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+
+## Install
+
+```bash
+pip install opmem            # once published; until then: pip install path/to/opmem-0.1.0a2-py3-none-any.whl
+```
+
+Requires Python 3.10+, on Windows, macOS or Linux. On first use it downloads a small embedding model
+(`BAAI/bge-small-en-v1.5` through fastembed, CPU only). No GPU is needed.
+
+## Quickstart
+
+### Library, no model needed
+
+```python
+from opmem import Memory
+
+m = Memory("memory.db")                                   # one local SQLite file
+m.add("I adopted a beagle named Biscuit from the Maple Shelter.", user_id="alice")
+m.flush()                                                 # wait for background indexing (optional)
+for hit in m.search("what is my dog called?", user_id="alice"):
+    print(hit["quote"])                                   # the exact stored text, with its source and date
+m.forget(user_id="alice")                                 # hard delete: rows, index entries, embeddings, notes
+```
+
+### Library, with a model for notes and `ask()`
+
+```python
+from opmem import Memory
+
+# Any OpenAI-compatible endpoint. The key is read from the NAMED environment variable at call time, never stored.
+m = Memory("memory.db", model="deepseek/deepseek-v4.1-flash-1017",
+           base_url="https://openrouter.ai/api/v1", api_key_env="OPENROUTER_API_KEY")
+m.add([{"role": "user", "content": "I moved to Lisbon in March."}], user_id="alice")
+m.flush()
+out = m.ask("Where do I live now?", user_id="alice")      # mode="fast" by default
+print(out["answer"], out["citations"])                    # citations: [{quote, source_id, session, timestamp}]
+```
+
+Local models work the same way. For Ollama, use `Memory("memory.db", model="llama3.2", base_url="http://localhost:11434/v1")`.
+See [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [examples/](examples/).
+
+### Claude Code (MCP), no key needed
+
+```bash
+claude mcp add opmem -- opmem-mcp
+```
+
+Then ask Claude to remember things and to recall them later. The tools are:
+- `remember(text, session, tags, notes, names)`: Claude writes the notes and names itself;
+- `recall(query, limit, mode, notes_limit=30)`: exact quotes, then the notes ranked for the query;
+- `forget`, `stats`;
+- `ask`, only when a model is configured.
+
+Memories are stored per project in `.opmem/memory.db`, or in one global store with `--global`. For Claude Desktop, Cursor
+and other clients, see [docs/INSTALL.md](docs/INSTALL.md).
+
+## Modes
+
+| Mode | What it does | Status |
+|---|---|---|
+| `search` / `recall` | exact quotes from hybrid search (embeddings + keywords, expanded through shared names), plus ranked notes in `recall`; no model | stable |
+| `ask(mode="fast")` | the 30 notes ranked for the question + quotes → one answer call (rarely a second) | default |
+| `ask(mode="fast-max")` | fast plus the notes of the sessions it read | experimental: costlier, not significantly more accurate in our runs |
+| `ask(mode="deep")` | reads more pages over several steps | experimental: slower and, in our runs, less accurate than `fast` |
+
+Without save-time notes (no model when the text was saved), `fast` falls back to its lexical variant. Details and
+measured numbers: [docs/MODES.md](docs/MODES.md).
+
+## Benchmarks
+
+Every number below is from [docs/BENCHMARKS.md](docs/BENCHMARKS.md), which links to the per-item judge labels in
+[evaluation/results/](evaluation/results/). The method: one run per question; the benchmarks' official judge prompts;
+two LLM judges (primary Qwen3.8 Flash, cross-check DeepSeek); 95% paired bootstrap CIs. All systems use the same answer
+model, DeepSeek V4.1 Flash, unless stated.
+
+| Benchmark | OPM `fast` | Baselines (same model) |
+|---|---|---|
+| LongMemEval-S, held-out 350 | **90.9** [87.7, 93.7] | RAG 72.0 |
+| LongMemEval-S, all 500 | **90.2** [87.6, 92.6] | RAG 73.2 |
+| LongMemEval-S, all 500, Claude Haiku 5.5 answering | **90.6** [88.0, 93.0] | RAG 78.2 |
+| LoCoMo, conversations 4–10 (1,155 q) | **87.7** [85.8, 89.5] | mem0 OSS SDK 81.0 · RAG 75.7 |
+| BEAM-1M (700 q) | **65.2** [62.5, 68.0] | RAG 58.1 |
+
+What these numbers mean, and what they don't:
+- **The research run and the package.** The headline runs used the research harness that the package was built from. On
+  the same ids, the shipped package scored the same as the research system: LoCoMo 300 88.3 vs 88.3, LongMemEval 100
+  88.0 vs 89.0. See the [product scorecard](evaluation/results/product_scorecard/PRODUCT_SCORECARD.md).
+- **mem0.** We ran mem0's open-source SDK ourselves, under mem0's own LoCoMo evaluation protocol and judge prompt, with
+  the same answer model. OPM − mem0 = +6.7 [+4.4, +8.9]. This is not mem0's managed platform, which mem0 says has
+  optimizations the open-source SDK lacks.
+- **Other vendors.** Published LongMemEval and LoCoMo scores from other memory products are self-reported, from their own
+  setups, models and judges. They are not comparable with these numbers.
+- **Held-out vs all.** The LongMemEval design was developed on questions outside the held-out 350. The all-500 row
+  includes those development questions.
+- **Small models gain less.** With Gemma 4 E4B on one GPU (100 LongMemEval questions), `fast` scored 76 [67, 84] vs RAG 64.
+- **Abstention regression.** On BEAM's abstention category, OPM scores 63.6 vs RAG's 80.0.
+
+## Practical scorecard
+
+Per-question costs of the shipped package on 300 LoCoMo questions (conversations 4–10), with DeepSeek V4.1 Flash unless stated. Latency is end to end, one question at a time. Full table, all modes:
+[evaluation/results/product_scorecard/](evaluation/results/product_scorecard/PRODUCT_SCORECARD.md).
+
+| | `fast` | RAG | Claude Code path (Haiku 5.5 host answers from `recall`) |
+|---|---|---|---|
+| Accuracy, primary judge [95% CI] | **88.3** [84.7, 92.0] | 75.0 [70.0, 79.7] | 86.0 [82.0, 89.7] |
+| Model calls / question | 1.08 | 1.00 | 1.00 host call, 0 library calls |
+| Input tokens / question | 3,919 | 1,934 | 4,748 (host prompt incl. recall text) |
+| Cost / question (list price) | $0.00019 | $0.00010 | $0.00067 (Haiku) |
+| Latency p50 / p95 (p95 interpolated) | 1.18 s / 2.61 s | 0.72 s / 1.29 s | 2.17 s / 4.14 s |
+| Writes | 1 model call per session ($0.026 reported for 202 sessions) | none | 1 host call per session (the host writes the notes) |
+
+On the same 300 questions, `fast` − RAG = +13.3 [+9.3, +17.3]. The package's `fast` and the research system score
+the same: 265/300 each, +0.0 [−3.0, +3.0]. `fast` − mem0 OSS = +8.3 [+3.7, +13.0].
+
+The Claude Code path's `notes_limit` default of 30 was set after measuring 10 vs 30 on these test questions. It matches
+`fast`'s 30 ranked notes, and the [deviation is disclosed](docs/BENCHMARKS.md).
+
+## OPM vs mem0 vs RAG
+
+| | OPM | mem0 (open-source SDK) | Plain RAG |
+|---|---|---|---|
+| What is stored | everything verbatim + save-time notes | extracted memories (facts) | chunks |
+| What an answer is based on | ranked notes + exact quotes, cited | retrieved memories | retrieved chunks |
+| LoCoMo c4–10, same model, mem0's protocol | **87.7** | 81.0 | 75.7 |
+| Storage | one local SQLite file | vector DB (+ optional graph) | vector DB |
+| Model needed to store | optional (host can write notes) | yes | no |
+| MCP server | built in | separate | — |
+
+## Privacy and deletion
+
+- Memory is one local SQLite file. Nothing leaves your machine except calls to the model endpoint you configure and the
+  one-time download of the embedding model.
+- No telemetry. API keys are read from the environment variable you name, at call time, and are never stored or logged.
+- `forget` hard-deletes stored text, index entries, embeddings and notes. The library's `forget(user_id=...)` and the MCP tool's `forget(all=true)` clear a user's store.
+  `export()` returns everything stored for a user as JSON.
+
+## Limitations
+
+- **Abstention:** on BEAM, OPM answers some questions it should decline (63.6 vs RAG's 80.0 on that category).
+- **Dates via MCP:** `remember` takes no timestamp; it stores the time of the call. When importing old conversations, put
+  the date in the text, or use the library's `Memory.add(..., timestamp=...)`.
+- **Single-user and local:** one SQLite file and no server. Concurrent writers across processes are not a target yet.
+- **Benchmarks:** one run per question with LLM judges. Smaller answer models gain less than strong ones.
+- **Alpha:** the API and the store schema may change; stores are migrated forward automatically.
+
+## Roadmap
+
+- Better abstention: say "not in memory" when the quotes don't support an answer.
+- A timestamp argument for MCP `remember`, and bulk import.
+- A TypeScript client and a small CLI.
+- More benchmark runs (repeated seeds, more models) and a hosted docs site.
+
+## Development
+
+```bash
+make install    # pip install -e ".[dev]"
+make lint test  # ruff + pytest (offline: no network, GPU or key needed)
+make build      # wheel + sdist, twine check
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and [SECURITY.md](SECURITY.md). Reproducing the
+benchmarks: [evaluation/README.md](evaluation/README.md).
+
+## Citation
+
+```bibtex
+@article{rajgor2026opm,
+  title   = {Origin-Paged Memory},
+  author  = {Rajgor, Aaditya},
+  year    = {2026},
+  journal = {Preprints},
+  doi     = {10.20944/preprints202611.1367.v1}
+}
+```
+
+See also [CITATION.cff](CITATION.cff).
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The benchmark datasets keep their own licences and are not
+redistributed here; see [evaluation/data/README.md](evaluation/data/README.md).
