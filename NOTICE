@@ -1,0 +1,16 @@
+OPM (Origin-Paged Memory)
+Copyright 2026 Aaditya Rajgor
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party notices
+
+The evaluation code under evaluation/ (not part of the installed package) uses
+judge prompts and rubrics adapted from other projects:
+
+  - LongMemEval judge prompts, adapted from LongMemEval (MIT License).
+  - mem0's evaluation ACCURACY_PROMPT, adapted from mem0 (Apache License 2.0).
+  - BEAM evaluation rubric prompts, adapted from BEAM (MIT License for the code).
+
+See evaluation/judges/README.md for the exact sources and licences. No benchmark
+dataset text is redistributed in this repository.

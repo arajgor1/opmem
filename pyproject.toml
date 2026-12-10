@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opmem"
+dynamic = ["version"]
+description = "Origin-paged long-term memory for LLM agents in one local SQLite file, with an MCP server."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Aaditya Rajgor" }]
+keywords = ["memory", "llm", "agents", "mcp", "rag", "long-term-memory", "sqlite", "origin-paged-memory"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = [
+  "numpy>=1.26",
+  "fastembed>=0.7,<1",
+  "openai>=3.65,<4",
+  "mcp>=2.3,<3",
+  "anyio>=4",
+  "httpx>=0.27",
+  "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyyaml", "ruff==0.17.6", "build", "twine", "pre-commit"]
+eval = ["pyyaml"]
+
+[project.urls]
+Homepage = "https://github.com/OWNER/opmem"
+Repository = "https://github.com/OWNER/opmem"
+Issues = "https://github.com/OWNER/opmem/issues"
+Changelog = "https://github.com/OWNER/opmem/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/OWNER/opmem/tree/main/docs"
+
+[project.scripts]
+opmem-mcp = "opmem.mcp_server:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "opmem.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["opmem", "opmem.*"]
+
+[tool.setuptools.package-data]
+opmem = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = ["slow: needs a model download; runs only with OPM_SLOW=1"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# Style-only: assigned lambdas are used on purpose in the measured code, which must stay byte-identical.
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+# Existing tests carry unused imports and variables; fixing them is not worth touching tested code.
+"tests/**" = ["F401", "F541", "F811", "F841"]
