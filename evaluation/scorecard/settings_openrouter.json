@@ -1,0 +1,1 @@
+{"usage": {"include": true}, "provider": {"order": ["cohere/fp8"], "allow_fallbacks": false}, "reasoning": {"enabled": false}}

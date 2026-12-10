@@ -1,0 +1,419 @@
+{
+  "baseline_rag": "RAG:pilot",
+  "candidates": {
+    "FAST-B:B5": {
+      "diff_ci95_vs_opm": [
+        -5.000000000000007,
+        12.0
+      ],
+      "diff_ci95_vs_rag": [
+        -5.000000000000007,
+        12.0
+      ],
+      "mcnemar_vs_opm": {
+        "a_only": 11,
+        "b_only": 8,
+        "p_value": 0.6476058959960938
+      },
+      "mcnemar_vs_rag": {
+        "a_only": 11,
+        "b_only": 8,
+        "p_value": 0.6476058959960938
+      },
+      "passed": true,
+      "scorecard_bars": [
+        {
+          "name": "p50 <= 1.5x RAG",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.5,
+          "value": 1.18870194809959
+        },
+        {
+          "name": "p95 <= 2x RAG",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.3487123596949901
+        },
+        {
+          "name": "cost <= 2x RAG (GPU-s proxy)",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.332267987375066
+        },
+        {
+          "name": "write calls per session part <= 1 (+ re-asks)",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "scorecard_passed": true,
+      "speed_gate_bars": [
+        {
+          "name": "accuracy_vs_opm",
+          "op": ">=",
+          "passed": true,
+          "threshold": -3.0,
+          "value": 3.0
+        },
+        {
+          "name": "accuracy_vs_rag",
+          "op": ">=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 3.0
+        },
+        {
+          "name": "p50_ratio",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.5,
+          "value": 1.18870194809959
+        },
+        {
+          "name": "p95_ratio",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.3487123596949901
+        },
+        {
+          "name": "cost_ratio",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.5,
+          "value": 1.332267987375066
+        }
+      ],
+      "speed_gate_passed": true,
+      "speed_gate_skipped": []
+    },
+    "FAST-B:a2": {
+      "diff_ci95_vs_opm": [
+        4.0,
+        20.0
+      ],
+      "diff_ci95_vs_rag": [
+        3.0,
+        21.0
+      ],
+      "mcnemar_vs_opm": {
+        "a_only": 15,
+        "b_only": 3,
+        "p_value": 0.007537841796875
+      },
+      "mcnemar_vs_rag": {
+        "a_only": 17,
+        "b_only": 5,
+        "p_value": 0.01690053939819336
+      },
+      "passed": true,
+      "scorecard_bars": [
+        {
+          "name": "p50 <= 1.5x RAG",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.5,
+          "value": 1.3061880728773565
+        },
+        {
+          "name": "p95 <= 2x RAG",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.448890226686914
+        },
+        {
+          "name": "cost <= 2x RAG (GPU-s proxy)",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.4376292066835061
+        },
+        {
+          "name": "write calls per session part <= 1 (+ re-asks)",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "scorecard_passed": true,
+      "speed_gate_bars": [
+        {
+          "name": "accuracy_vs_opm",
+          "op": ">=",
+          "passed": true,
+          "threshold": -3.0,
+          "value": 12.0
+        },
+        {
+          "name": "accuracy_vs_rag",
+          "op": ">=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 12.0
+        },
+        {
+          "name": "p50_ratio",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.5,
+          "value": 1.3061880728773565
+        },
+        {
+          "name": "p95_ratio",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.448890226686914
+        },
+        {
+          "name": "cost_ratio",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.5,
+          "value": 1.4376292066835061
+        }
+      ],
+      "speed_gate_passed": true,
+      "speed_gate_skipped": [],
+      "vs_reference": {
+        "acc_diff": 9.0,
+        "ci95": [
+          1.0,
+          17.0
+        ],
+        "ci_excludes_zero": true,
+        "mcnemar": {
+          "a_only": 13,
+          "b_only": 4,
+          "p_value": 0.049041748046875
+        },
+        "no_worse_passed": true,
+        "reference": "FAST-B:B5"
+      }
+    },
+    "FAST-B:a2max": {
+      "diff_ci95_vs_opm": [
+        -1.0,
+        15.999999999999993
+      ],
+      "diff_ci95_vs_rag": [
+        -1.0,
+        15.0
+      ],
+      "mcnemar_vs_opm": {
+        "a_only": 13,
+        "b_only": 6,
+        "p_value": 0.1670684814453125
+      },
+      "mcnemar_vs_rag": {
+        "a_only": 12,
+        "b_only": 5,
+        "p_value": 0.143463134765625
+      },
+      "passed": false,
+      "scorecard_bars": [
+        {
+          "name": "p50 <= 1.5x RAG",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.5,
+          "value": 1.3192167134146826
+        },
+        {
+          "name": "p95 <= 2x RAG",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.7797323359089405
+        },
+        {
+          "name": "cost <= 2x RAG (GPU-s proxy)",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.5197698458966327
+        },
+        {
+          "name": "write calls per session part <= 1 (+ re-asks)",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "scorecard_passed": true,
+      "speed_gate_bars": [
+        {
+          "name": "accuracy_vs_opm",
+          "op": ">=",
+          "passed": true,
+          "threshold": -3.0,
+          "value": 7.0
+        },
+        {
+          "name": "accuracy_vs_rag",
+          "op": ">=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 7.0
+        },
+        {
+          "name": "p50_ratio",
+          "op": "<=",
+          "passed": true,
+          "threshold": 1.5,
+          "value": 1.3192167134146826
+        },
+        {
+          "name": "p95_ratio",
+          "op": "<=",
+          "passed": true,
+          "threshold": 2.0,
+          "value": 1.7797323359089405
+        },
+        {
+          "name": "cost_ratio",
+          "op": "<=",
+          "passed": false,
+          "threshold": 1.5,
+          "value": 1.5197698458966327
+        }
+      ],
+      "speed_gate_passed": false,
+      "speed_gate_skipped": [],
+      "vs_reference": {
+        "acc_diff": 4.0,
+        "ci95": [
+          -4.0,
+          12.0
+        ],
+        "ci_excludes_zero": false,
+        "mcnemar": {
+          "a_only": 10,
+          "b_only": 6,
+          "p_value": 0.454498291015625
+        },
+        "no_worse_passed": true,
+        "reference": "FAST-B:B5"
+      }
+    }
+  },
+  "cost_proxy": "mean answer-path GPU-seconds per question (same GPU for every system)",
+  "n_ids": 100,
+  "n_ids_asked": 100,
+  "opm": "OPM-R:pilot",
+  "passed": false,
+  "problems": [],
+  "reference": "FAST-B:B5",
+  "rules_version": "speed-v2",
+  "systems": {
+    "FAST-B:B5": {
+      "accuracy": 67.0,
+      "accuracy_ci95": [
+        57.99999999999999,
+        76.0
+      ],
+      "empty_predictions": 0,
+      "errors": 0,
+      "mean_answer_gpu_s": 6.108908771850013,
+      "mean_model_calls": 1.15,
+      "mean_steps_in_a_row": 1.15,
+      "mean_tokens_in": 8610.88,
+      "mean_tokens_out": 107.4,
+      "n": 100,
+      "n_correct": 67,
+      "p50_s": 5.368617884499827,
+      "p95_s": 11.798351159349565
+    },
+    "FAST-B:a2": {
+      "accuracy": 76.0,
+      "accuracy_ci95": [
+        67.0,
+        84.0
+      ],
+      "empty_predictions": 0,
+      "errors": 0,
+      "mean_answer_gpu_s": 6.592026345000063,
+      "mean_model_calls": 1.06,
+      "mean_steps_in_a_row": 1.06,
+      "mean_tokens_in": 8492.63,
+      "mean_tokens_out": 119.09,
+      "n": 100,
+      "n_correct": 76,
+      "p50_s": 5.899228700500316,
+      "p95_s": 12.674693431049828
+    },
+    "FAST-B:a2max": {
+      "accuracy": 71.0,
+      "accuracy_ci95": [
+        62.0,
+        79.0
+      ],
+      "empty_predictions": 0,
+      "errors": 0,
+      "mean_answer_gpu_s": 6.9686695400400485,
+      "mean_model_calls": 1.08,
+      "mean_steps_in_a_row": 1.08,
+      "mean_tokens_in": 9371.7,
+      "mean_tokens_out": 122.9,
+      "n": 100,
+      "n_correct": 71,
+      "p50_s": 5.958070862499994,
+      "p95_s": 15.568854928749829
+    },
+    "OPM-R:pilot": {
+      "accuracy": 64.0,
+      "accuracy_ci95": [
+        55.00000000000001,
+        73.0
+      ],
+      "empty_predictions": 0,
+      "errors": 0,
+      "mean_answer_gpu_s": 19.13012395574992,
+      "mean_model_calls": 3.45,
+      "mean_steps_in_a_row": 3.45,
+      "mean_tokens_in": 8748.1,
+      "mean_tokens_out": 443.12,
+      "n": 100,
+      "n_correct": 64,
+      "p50_s": 17.276114902499558,
+      "p95_s": 38.919004891950095
+    },
+    "RAG:pilot": {
+      "accuracy": 64.0,
+      "accuracy_ci95": [
+        54.0,
+        73.0
+      ],
+      "empty_predictions": 0,
+      "errors": 0,
+      "mean_answer_gpu_s": 4.585345313210026,
+      "mean_model_calls": 1.0,
+      "mean_steps_in_a_row": 1.0,
+      "mean_tokens_in": 5506.06,
+      "mean_tokens_out": 87.02,
+      "n": 100,
+      "n_correct": 64,
+      "p50_s": 4.516370056499682,
+      "p95_s": 8.747863155949538
+    }
+  },
+  "verdict": "FAIL",
+  "write": {
+    "calls": 4767,
+    "calls_per_session": 1.0101716465352828,
+    "first_calls_per_session": 1.0,
+    "parts": 4725,
+    "passed": true,
+    "reasked": 42,
+    "rule": "calls <= session parts + re-asks (one model call per session part; a parse failure may add one re-ask)",
+    "sessions": 4719
+  }
+}
