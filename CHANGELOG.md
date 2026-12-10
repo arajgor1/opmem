@@ -2,6 +2,13 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Docs
+- `docs/WHY_OPM.md`: what sets OPM apart (design over model, intact and traceable memory, a fixed window over
+  unlimited history), with the measurement behind each claim, the weak spots, and the research status of native
+  origin attention. The README's "Why OPM" section summarises it.
+
 ## [0.1.0a2] - 2026-12-10
 
 Code identity. The code-tree hash is sha256 over the 18 `opmem/*.py` files with LF line endings, sorted by their path

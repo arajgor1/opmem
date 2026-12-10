@@ -160,6 +160,7 @@ To delete part of it, use `forget`. To delete everything, close your programs, d
 
 ## Next steps
 
+- [WHY_OPM.md](WHY_OPM.md): what sets OPM apart, with the measurements behind each claim.
 - [HOW_IT_WORKS.md](HOW_IT_WORKS.md): what is stored and how a question is answered.
 - [MODES.md](MODES.md): `fast`, `fast-max` and `deep`, with measured numbers.
 - [CONFIGURATION.md](CONFIGURATION.md): every argument and environment variable.

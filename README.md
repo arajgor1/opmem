@@ -15,16 +15,26 @@ Claude Code, Claude Desktop and Cursor.
 
 ## Why OPM
 
-Most memory layers summarize or extract "facts" when they save, so they have to guess what will matter later. OPM does
-not guess. It reads ahead and keeps everything:
+Three things set OPM apart. Each one is backed by a measurement in [docs/WHY_OPM.md](docs/WHY_OPM.md).
 
-- **Origin pages.** Every conversation is stored word for word. Each answer is grounded in exact stored quotes, so you can
-  check it.
-- **Save-time notes.** When a session is saved, a model writes a few one-line notes about it and lists the names it
-  mentions (people, places, products, dates, numbers). Inside Claude Code, Claude writes them itself, so no extra key is
-  needed.
-- **Question-ranked notes.** At question time, `fast` mode ranks the stored notes for the question, takes the top 30,
-  follows them back to the exact quotes, and answers in about one model call.
+1. **The accuracy comes from the memory design, not the model, so it runs cheap.**
+   - Search is keyword search plus a small embedding model on your CPU. It makes no language-model or paid API calls.
+   - The paid model calls are one per saved session and usually one per answer (1.08 per question on average).
+   - On LongMemEval-S (all 500), OPM scores 90.2 with DeepSeek V4.1 Flash answering and 90.6 with Claude Haiku 5.5.
+     RAG with the same models scores 73.2 and 78.2.
+2. **Memory is kept intact, indexed and traceable.**
+   - Most memory layers rewrite what you said into extracted facts, summaries or graph edges when they save.
+   - OPM keeps every conversation word for word, with its source and date (the *origin pages*). It adds an index on
+     top: short notes and names written when a session is saved. In Claude Code, Claude writes them, so no extra key
+     is needed.
+   - The notes find the right part of the history. The answer is read from the original words and cites its quote,
+     source and date.
+   - Under mem0's own LoCoMo protocol, with the same model, OPM scores 87.7 against mem0's open-source SDK at 81.0.
+3. **Unlimited history through a fixed window.**
+   - However long the history grows, `fast` shows the model at most 11 stored rounds and the 30 notes ranked best for
+     the question.
+   - On BEAM-1M, where each history is about a million tokens, OPM answers with about 15,300 input tokens per question
+     and scores 65.2, against RAG's 58.1.
 
 ```mermaid
 flowchart LR
@@ -198,6 +208,9 @@ The Claude Code path's `notes_limit` default of 30 was set after measuring 10 vs
 - A timestamp argument for MCP `remember`, and bulk import.
 - A TypeScript client and a small CLI.
 - More benchmark runs (repeated seeds, more models) and a hosted docs site.
+- Research: moving origin paging into the model's attention itself. A first pre-registered test did not work yet; see
+  [docs/WHY_OPM.md](docs/WHY_OPM.md#research-direction-origin-paging-inside-the-model). Nothing in this package depends
+  on it.
 
 ## Development
 
