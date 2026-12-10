@@ -4,13 +4,16 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [0.1.0a2] - 2026-12-10
 
-Code identity. The code-tree hash is sha256 over the 18 `opmem/*.py` files, sorted by their path relative to the repo
-root (for example `opmem/core/text.py`), feeding path, NUL, bytes, NUL for each file.
-- This release: `779b5e1f93b1d684f83374c65fba0231b209ba2cd6d56070f5ea5a2971462132`.
-- It differs from the measured alpha-2 code (`c47d56ba…`) only in comments and docstrings. Internal references were
-  reworded for the public release. With docstrings stripped, the syntax trees of all 18 files are identical.
-- The package's benchmark parity runs (`evaluation/results/product_scorecard/`) used `e35fd84e…`. That code differs
-  from `c47d56ba…` only in the MCP `recall` default `notes_limit` (10 there, 30 here; see Changed).
+Code identity. The code-tree hash is sha256 over the 18 `opmem/*.py` files with LF line endings, sorted by their path
+relative to the repo root (for example `opmem/core/text.py`), feeding path, NUL, bytes, NUL for each file.
+- This release: `8aff9bf94ab8844c57aa408ffde0480f97cee0098131057c4ef9f845eca20a39`.
+- The benchmarked alpha-2 code hashes to `415aef7e…` by the same recipe (`c47d56ba…` on its original CRLF files). The
+  release differs from it only in comments and docstrings, which were reworded to remove internal references: with
+  docstrings stripped, the syntax trees of all 18 files are identical, and so are all string constants (prompts and
+  messages).
+- The package's benchmark parity runs (`evaluation/results/product_scorecard/`) used code-tree `e35fd84e…` (CRLF). That
+  code differs from the benchmarked alpha-2 code only in the MCP `recall` default `notes_limit` (10 there, 30 here; see
+  Changed).
 
 Any later change to `opmem/` logic that can affect results needs a re-run and an entry here.
 
