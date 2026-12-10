@@ -71,8 +71,10 @@ brought into a small window when the question needs them, the way an operating s
 
 ## Where it is weaker
 
-- **Abstention.** OPM answers some questions it should decline (BEAM abstention: 63.6 vs RAG's 80.0). A fix is in
-  progress.
+- **Abstention.** BEAM abstention scores 63.6 vs RAG's 80.0 by the primary judge and −4.3 [−10.0, 0.0] by the cross
+  judge. OPM declines about as often as RAG (56 vs 57 of 70), but its declines also name the related facts it found,
+  which the primary judge often scores as wrong. Four fixes tried on development data each cost 2.5–4.7 points on
+  answerable questions, so none shipped.
 - **Temporal and event-order questions on BEAM.** Every system scores below 30 on event ordering.
 - **Other vendors' published scores.** These come from their own models, judges and question sets, so they are not
   comparable with the numbers here. Only the mem0 comparison was run under one protocol with one model.

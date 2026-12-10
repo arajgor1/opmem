@@ -111,8 +111,14 @@ event ordering 28.5 / 24.7, information extraction 76.5 / 59.2, instruction foll
 71.4, multi-session reasoning 71.8 / 58.9, preference following 85.2 / 67.3, summarization 58.2 / 47.1, temporal
 reasoning 60.4 / 58.2.
 
-**Abstention is a regression**: on the abstention questions OPM scores 63.6 against RAG's 80.0 (and 64.3 for FAST-B). The
-answer prompt's "give your best inference" probably makes OPM answer some questions it should decline. Temporal reasoning
+**Abstention is a regression**: on the abstention questions OPM scores 63.6 against RAG's 80.0 (and 64.3 for FAST-B). A
+post-hoc check of these rows (no new model calls, nothing tuned on them) found that OPM declines about as often as RAG
+(a fixed decline pattern matches 56 vs 57 of 70 answers). On the 55 questions where both decline, the primary judge
+scores OPM 17.3 points lower: OPM's declines are longer (51 vs 41 words) and name the related facts it found, and that
+judge often scores those 0. By the cross judge, OPM − RAG on all 70 is −4.3 [−10.0, 0.0]. FAST-B, which does not use
+answer prompt v2, shows the same pattern, so that prompt is not the cause. On 12 of 70 questions neither system
+declines. Four abstention fixes (two prompts, two gated checks) were then tried on development data only; each cost
+2.5–4.7 points on answerable questions, so none was adopted and none was run on held-out data. Temporal reasoning
 (60.4 vs FAST-B's 67.1) and event ordering (below 30 for every system) are also weak. BEAM was test-only, so none of this
 was tuned. No same-protocol mem0 run exists for BEAM. Source: [`summary.md`](../evaluation/results/sota_freeze_v1/summary.md)
 ("beam"), [`beam.labels.jsonl`](../evaluation/results/sota_freeze_v1/beam.labels.jsonl).

@@ -8,6 +8,9 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - `docs/WHY_OPM.md`: what sets OPM apart (design over model, intact and traceable memory, a fixed window over
   unlimited history), with the measurement behind each claim, the weak spots, and the research status of native
   origin attention. The README's "Why OPM" section summarises it.
+- Abstention: the results of the follow-up check (OPM declines about as often as RAG; most of the BEAM gap is how the
+  primary judge scores declines that name related facts) and of four fixes tried on development data, none adopted.
+  README, BENCHMARKS, FAQ and WHY_OPM say so.
 
 ## [0.1.0a2] - 2026-12-10
 

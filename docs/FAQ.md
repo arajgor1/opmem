@@ -79,7 +79,8 @@ a session keeps the date of its first `add`.
 ## What are the limitations?
 
 - **Abstention.** On BEAM-1M, OPM improved overall (65.2 against 58.1 for a plain retrieval baseline) but got worse at
-  abstention, the questions where the right answer is that the history does not say (63.6 against 80.0). If your
+  abstention, the questions where the right answer is that the history does not say (63.6 against 80.0 by the primary judge; −4.3 points by the cross judge). OPM declines about as often as RAG, but its
+  declines name the related facts it found, which one judge often scores as wrong. If your
   application depends on a memory that says "I don't know" reliably, test it.
 - **No timestamp in the MCP `remember` tool.** It stores the time of the call. If you import old conversations through
   MCP, write their date in the text. The library's `Memory.add(timestamp=...)` accepts one.

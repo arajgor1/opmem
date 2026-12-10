@@ -151,7 +151,8 @@ What these numbers mean, and what they don't:
 - **Held-out vs all.** The LongMemEval design was developed on questions outside the held-out 350. The all-500 row
   includes those development questions.
 - **Small models gain less.** With Gemma 4 E4B on one GPU (100 LongMemEval questions), `fast` scored 76 [67, 84] vs RAG 64.
-- **Abstention regression.** On BEAM's abstention category, OPM scores 63.6 vs RAG's 80.0.
+- **Abstention.** On BEAM's abstention category, OPM scores 63.6 vs RAG's 80.0 by the primary judge; by the cross
+  judge the gap is −4.3 [−10.0, 0.0]. See [Limitations](#limitations).
 
 ## Practical scorecard
 
@@ -194,7 +195,11 @@ The Claude Code path's `notes_limit` default of 30 was set after measuring 10 vs
 
 ## Limitations
 
-- **Abstention:** on BEAM, OPM answers some questions it should decline (63.6 vs RAG's 80.0 on that category).
+- **Abstention:** on BEAM's abstention questions OPM scores 63.6 vs RAG's 80.0 (primary judge). A later check found
+  that OPM declines about as often as RAG (56 vs 57 of 70). Its declines also name the related facts it found, which the
+  primary judge often scores as wrong; the cross judge puts the gap at −4.3 [−10.0, 0.0]. On 12 of the 70, neither
+  system declines. Four fixes were tried on development data; each cost 2.5–4.7 points on answerable questions, so
+  none shipped.
 - **Dates via MCP:** `remember` takes no timestamp; it stores the time of the call. When importing old conversations, put
   the date in the text, or use the library's `Memory.add(..., timestamp=...)`.
 - **No save-time notes:** without a model at write time, `fast` falls back to a lexical design that scored 75.7 vs 88.3 on LoCoMo 300 (about RAG's level).
@@ -204,7 +209,8 @@ The Claude Code path's `notes_limit` default of 30 was set after measuring 10 vs
 
 ## Roadmap
 
-- Better abstention: say "not in memory" when the quotes don't support an answer.
+- Better abstention: catch the questions that neither OPM nor RAG declines today, without turning correct answers
+  into refusals.
 - A timestamp argument for MCP `remember`, and bulk import.
 - A TypeScript client and a small CLI.
 - More benchmark runs (repeated seeds, more models) and a hosted docs site.
