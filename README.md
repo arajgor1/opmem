@@ -135,8 +135,7 @@ What these numbers mean, and what they don't:
   the same ids, the shipped package scored the same as the research system: LoCoMo 300 88.3 vs 88.3, LongMemEval 100
   88.0 vs 89.0. See the [product scorecard](evaluation/results/product_scorecard/PRODUCT_SCORECARD.md).
 - **mem0.** We ran mem0's open-source SDK ourselves, under mem0's own LoCoMo evaluation protocol and judge prompt, with
-  the same answer model. OPM − mem0 = +6.7 [+4.4, +8.9]. This is not mem0's managed platform, which mem0 says has
-  optimizations the open-source SDK lacks.
+  the same answer model. OPM − mem0 = +6.7 [+4.4, +8.9]. This is not mem0's managed platform.
 - **Other vendors.** Published LongMemEval and LoCoMo scores from other memory products are self-reported, from their own
   setups, models and judges. They are not comparable with these numbers.
 - **Held-out vs all.** The LongMemEval design was developed on questions outside the held-out 350. The all-500 row
