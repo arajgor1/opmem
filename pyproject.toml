@@ -39,11 +39,11 @@ dev = ["pytest", "pyyaml", "ruff==0.17.6", "build", "twine", "pre-commit"]
 eval = ["pyyaml"]
 
 [project.urls]
-Homepage = "https://github.com/OWNER/opmem"
-Repository = "https://github.com/OWNER/opmem"
-Issues = "https://github.com/OWNER/opmem/issues"
-Changelog = "https://github.com/OWNER/opmem/blob/main/CHANGELOG.md"
-Documentation = "https://github.com/OWNER/opmem/tree/main/docs"
+Homepage = "https://github.com/arajgor1/opmem"
+Repository = "https://github.com/arajgor1/opmem"
+Issues = "https://github.com/arajgor1/opmem/issues"
+Changelog = "https://github.com/arajgor1/opmem/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/arajgor1/opmem/tree/main/docs"
 
 [project.scripts]
 opmem-mcp = "opmem.mcp_server:main"

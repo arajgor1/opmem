@@ -9,11 +9,10 @@
 ## Reporting a vulnerability
 
 Please report privately through GitHub Security Advisories:
-https://github.com/OWNER/opmem/security/advisories/new
+https://github.com/arajgor1/opmem/security/advisories/new
 
 Do not open a public issue for a vulnerability. Expect an acknowledgement within a few days. This is a small
-maintainer team, so fixes are best effort. The maintainers can be reached at this address (placeholder, to be set
-before publication): `security@OWNER.example`.
+maintainer team, so fixes are best effort.
 
 ## Scope
 

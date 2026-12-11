@@ -4,7 +4,7 @@ title: "OPM (Origin-Paged Memory)"
 type: software
 version: 0.1.0a2
 license: Apache-2.0
-repository-code: "https://github.com/OWNER/opmem"
+repository-code: "https://github.com/arajgor1/opmem"
 authors:
   - family-names: Rajgor
     given-names: Aaditya
