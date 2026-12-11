@@ -1,6 +1,8 @@
 """Start the server as a subprocess over stdio and use it through the SDK's stdio client."""
+import os
 import shutil
 import sys
+import sysconfig
 from pathlib import Path
 
 import anyio
@@ -51,7 +53,10 @@ def test_bad_config_exits_with_message_on_stderr(tmp_path, capfd):
 
 
 def test_console_script_if_installed(tmp_path):
-    exe = shutil.which("opmem-mcp", path=str(Path(sys.executable).parent))
+    # Console scripts go to the interpreter's scripts directory. In a venv that is next to python(.exe); with a
+    # system Python on Windows (e.g. GitHub's hosted toolcache) it is the separate Scripts\ folder.
+    dirs = [sysconfig.get_path("scripts"), str(Path(sys.executable).parent)]
+    exe = shutil.which("opmem-mcp", path=os.pathsep.join(dirs))
     assert exe is not None, "opmem-mcp must be installed (editable) here"
 
     async def main():
