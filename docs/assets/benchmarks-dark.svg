@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="616" viewBox="0 0 860 616" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">OPM benchmark scores with 95% confidence intervals</title>
+<desc id="d">Accuracy on LongMemEval-S, LoCoMo and BEAM-1M for OPM, its first alpha, mem0 open-source and RAG, all with DeepSeek V4.1 Flash answering, plus mem0's published managed-platform numbers. The same values are in the tables in the README.</desc>
+<rect width="860" height="616" fill="#0d1117"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#efefef">Score (%), 95% CI. Every row except the mem0 platform uses DeepSeek V4.1 Flash to answer.</text>
+<text x="16" y="42" font-size="12" fill="#9c9c9c">Primary judge Qwen3.8 Flash with each benchmark's official judge prompt. One run per question.</text>
+<text x="16" y="71" font-size="13" font-weight="600" fill="#efefef">LongMemEval-S · all 500 questions</text>
+<line x1="250" y1="93.0" x2="790" y2="93.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="97.0" font-size="12" text-anchor="end" fill="#efefef" font-weight="600">OPM (fast mode)</text>
+<line x1="656.1" y1="93.0" x2="710.1" y2="93.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="656.1" y1="89.0" x2="656.1" y2="97.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="710.1" y1="89.0" x2="710.1" y2="97.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="684.2" cy="93.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="718.1" y="97.0" font-size="12" fill="#efefef" font-weight="600">90.2</text>
+<line x1="250" y1="119.0" x2="790" y2="119.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="123.0" font-size="12" text-anchor="end" fill="#efefef">OPM first alpha</text>
+<line x1="552.4" y1="119.0" x2="625.8" y2="119.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<line x1="552.4" y1="115.0" x2="552.4" y2="123.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<line x1="625.8" y1="115.0" x2="625.8" y2="123.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="589.1" cy="119.0" r="5" fill="#8c8c8c" stroke="#0d1117" stroke-width="2"/>
+<text x="633.8" y="123.0" font-size="12" fill="#efefef">81.4</text>
+<line x1="250" y1="145.0" x2="790" y2="145.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="149.0" font-size="12" text-anchor="end" fill="#efefef">RAG, same model</text>
+<line x1="457.4" y1="145.0" x2="541.6" y2="145.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<line x1="457.4" y1="141.0" x2="457.4" y2="149.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<line x1="541.6" y1="141.0" x2="541.6" y2="149.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<circle cx="500.6" cy="145.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="549.6" y="149.0" font-size="12" fill="#efefef">73.2</text>
+<line x1="250" y1="171.0" x2="790" y2="171.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="175.0" font-size="12" text-anchor="end" fill="#efefef">mem0 platform, published *</text>
+<path d="M729.5,165.0 L735.5,171.0 L729.5,177.0 L723.5,171.0 Z" fill="#0d1117" stroke="#e76624" stroke-width="2"/>
+<text x="739.5" y="175.0" font-size="12" fill="#efefef">94.4</text>
+<text x="16" y="223" font-size="13" font-weight="600" fill="#efefef">LoCoMo · all 1,540 questions (categories 1–4)</text>
+<line x1="250" y1="245.0" x2="790" y2="245.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="249.0" font-size="12" text-anchor="end" fill="#efefef" font-weight="600">OPM (fast mode)</text>
+<line x1="658.2" y1="245.0" x2="690.6" y2="245.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="658.2" y1="241.0" x2="658.2" y2="249.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="690.6" y1="241.0" x2="690.6" y2="249.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="675.5" cy="245.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="698.6" y="249.0" font-size="12" fill="#efefef" font-weight="600">89.4</text>
+<line x1="250" y1="271.0" x2="790" y2="271.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="275.0" font-size="12" text-anchor="end" fill="#efefef">OPM first alpha</text>
+<line x1="601.0" y1="271.0" x2="639.9" y2="271.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<line x1="601.0" y1="267.0" x2="601.0" y2="275.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<line x1="639.9" y1="267.0" x2="639.9" y2="275.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="621.5" cy="271.0" r="5" fill="#8c8c8c" stroke="#0d1117" stroke-width="2"/>
+<text x="647.9" y="275.0" font-size="12" fill="#efefef">84.4</text>
+<line x1="250" y1="297.0" x2="790" y2="297.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="301.0" font-size="12" text-anchor="end" fill="#efefef">mem0 open-source, same model</text>
+<line x1="572.9" y1="297.0" x2="615.0" y2="297.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<line x1="572.9" y1="293.0" x2="572.9" y2="301.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<line x1="615.0" y1="293.0" x2="615.0" y2="301.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<circle cx="593.4" cy="297.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="623.0" y="301.0" font-size="12" fill="#efefef">81.8</text>
+<line x1="250" y1="323.0" x2="790" y2="323.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="327.0" font-size="12" text-anchor="end" fill="#efefef">RAG, same model</text>
+<line x1="514.6" y1="323.0" x2="560.0" y2="323.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<line x1="514.6" y1="319.0" x2="514.6" y2="327.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<line x1="560.0" y1="319.0" x2="560.0" y2="327.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<circle cx="538.4" cy="323.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="568.0" y="327.0" font-size="12" fill="#efefef">76.7</text>
+<line x1="250" y1="349.0" x2="790" y2="349.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="353.0" font-size="12" text-anchor="end" fill="#efefef">mem0 platform, published *</text>
+<path d="M709.0,343.0 L715.0,349.0 L709.0,355.0 L703.0,349.0 Z" fill="#0d1117" stroke="#e76624" stroke-width="2"/>
+<text x="719.0" y="353.0" font-size="12" fill="#efefef">92.5</text>
+<text x="16" y="401" font-size="13" font-weight="600" fill="#efefef">BEAM-1M · 700 questions</text>
+<line x1="250" y1="423.0" x2="790" y2="423.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="427.0" font-size="12" text-anchor="end" fill="#efefef" font-weight="600">OPM (fast mode)</text>
+<line x1="385.0" y1="423.0" x2="444.4" y2="423.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="385.0" y1="419.0" x2="385.0" y2="427.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="444.4" y1="419.0" x2="444.4" y2="427.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="414.2" cy="423.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="452.4" y="427.0" font-size="12" fill="#efefef" font-weight="600">65.2</text>
+<line x1="250" y1="449.0" x2="790" y2="449.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="453.0" font-size="12" text-anchor="end" fill="#efefef">OPM first alpha</text>
+<line x1="352.6" y1="449.0" x2="413.1" y2="449.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<line x1="352.6" y1="445.0" x2="352.6" y2="453.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<line x1="413.1" y1="445.0" x2="413.1" y2="453.0" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="381.8" cy="449.0" r="5" fill="#8c8c8c" stroke="#0d1117" stroke-width="2"/>
+<text x="421.1" y="453.0" font-size="12" fill="#efefef">62.2</text>
+<line x1="250" y1="475.0" x2="790" y2="475.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="479.0" font-size="12" text-anchor="end" fill="#efefef">RAG, same model</text>
+<line x1="305.1" y1="475.0" x2="368.8" y2="475.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<line x1="305.1" y1="471.0" x2="305.1" y2="479.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<line x1="368.8" y1="471.0" x2="368.8" y2="479.0" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<circle cx="337.5" cy="475.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="376.8" y="479.0" font-size="12" fill="#efefef">58.1</text>
+<line x1="250" y1="501.0" x2="790" y2="501.0" stroke="#2a2f36" stroke-width="1"/>
+<text x="240" y="505.0" font-size="12" text-anchor="end" fill="#efefef">mem0 platform, published *</text>
+<path d="M402.3,495.0 L408.3,501.0 L402.3,507.0 L396.3,501.0 Z" fill="#0d1117" stroke="#e76624" stroke-width="2"/>
+<text x="412.3" y="505.0" font-size="12" fill="#efefef">64.1</text>
+<line x1="250" y1="520" x2="790" y2="520" stroke="#4a5059" stroke-width="1"/>
+<line x1="250.0" y1="54" x2="250.0" y2="520" stroke="#2a2f36" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="250.0" y="536" font-size="11" text-anchor="middle" fill="#9c9c9c">50</text>
+<line x1="358.0" y1="54" x2="358.0" y2="520" stroke="#2a2f36" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="358.0" y="536" font-size="11" text-anchor="middle" fill="#9c9c9c">60</text>
+<line x1="466.0" y1="54" x2="466.0" y2="520" stroke="#2a2f36" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="466.0" y="536" font-size="11" text-anchor="middle" fill="#9c9c9c">70</text>
+<line x1="574.0" y1="54" x2="574.0" y2="520" stroke="#2a2f36" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="574.0" y="536" font-size="11" text-anchor="middle" fill="#9c9c9c">80</text>
+<line x1="682.0" y1="54" x2="682.0" y2="520" stroke="#2a2f36" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="682.0" y="536" font-size="11" text-anchor="middle" fill="#9c9c9c">90</text>
+<line x1="790.0" y1="54" x2="790.0" y2="520" stroke="#2a2f36" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="790.0" y="536" font-size="11" text-anchor="middle" fill="#9c9c9c">100</text>
+<text x="16" y="558" font-size="11" fill="#9c9c9c">* mem0 platform: mem0's own published numbers for its managed platform. Models not stated (its evaluation code defaults to GPT-5);</text>
+<text x="16" y="574" font-size="11" fill="#9c9c9c">its own judge prompt. Shown for reference, not as a controlled comparison.</text>
+</svg>

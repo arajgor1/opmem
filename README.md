@@ -127,32 +127,84 @@ measured numbers: [docs/MODES.md](docs/MODES.md).
 
 ## Benchmarks
 
-Every number below is from [docs/BENCHMARKS.md](docs/BENCHMARKS.md), which links to the per-item judge labels in
-[evaluation/results/](evaluation/results/). The method: one run per question; the benchmarks' official judge prompts;
-two LLM judges (primary Qwen3.8 Flash, cross-check DeepSeek); 95% paired bootstrap CIs. All systems use the same answer
-model, DeepSeek V4.1 Flash, unless stated.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks-dark.svg">
+  <img alt="Benchmark scores with 95% confidence intervals: OPM, its first alpha, mem0 open-source and RAG with DeepSeek V4.1 Flash, plus mem0's published platform numbers" src="docs/assets/benchmarks-light.svg" width="860">
+</picture>
 
-| Benchmark | OPM `fast` | Baselines (same model) |
+### At a glance
+
+These are the open-source package's `fast` mode results, with DeepSeek V4.1 Flash answering. Scores are on held-out
+questions that were never used to tune the design.
+
+| Benchmark | First alpha → now | vs RAG, same model | Tokens / query | Latency p50 | Cost / query |
+|---|---|---|---|---|---|
+| LongMemEval-S, held-out 350 | 82.6 → **90.9** | +18.9 [+14.3, +23.4] | 8.5K | 1.08 s | $0.0004 |
+| LoCoMo, conversations 4–10 (1,155 q) | 82.9 → **87.7** | +12.0 [+9.9, +14.3] | 3.9K | 0.97 s | $0.0002 |
+| BEAM-1M (700 q, ~1M-token histories) | 62.2 → **65.2** | +7.2 [+4.7, +9.7] | 15.3K | not measured | $0.0008 |
+
+How each column is measured:
+- **Tokens:** the full prompt sent to the answering model, per question.
+- **Latency:** question to final answer, including the model call. Measured uncached, one question at a time, on 50
+  questions.
+- **Cost:** list price.
+- **Intervals:** paired bootstrap 95% CIs.
+- **Judges:** two LLM judges (primary Qwen3.8 Flash, cross-check DeepSeek), each with the benchmark's official judge
+  prompt.
+
+Every number comes from [docs/BENCHMARKS.md](docs/BENCHMARKS.md), which links to the per-question judge labels in
+[evaluation/results/](evaluation/results/).
+
+### We ran mem0 too, with the same low-cost model
+
+mem0's README reports its managed platform. We also ran **mem0's open-source SDK** (2.2.1, its current additive
+pipeline) on LoCoMo, using mem0's own evaluation protocol and answer prompt. The answering model and the judges were the
+same as for OPM.
+
+| LoCoMo, conversations 4–10 (1,155 q) | Score [95% CI] | Tokens / query |
 |---|---|---|
-| LongMemEval-S, held-out 350 | **90.9** [87.7, 93.7] | RAG 72.0 |
-| LongMemEval-S, all 500 | **90.2** [87.6, 92.6] | RAG 73.2 |
-| LongMemEval-S, all 500, Claude Haiku 5.5 answering | **90.6** [88.0, 93.0] | RAG 78.2 |
-| LoCoMo, conversations 4–10 (1,155 q) | **87.7** [85.8, 89.5] | mem0 OSS SDK 81.0 · RAG 75.7 |
-| BEAM-1M (700 q) | **65.2** [62.5, 68.0] | RAG 58.1 |
+| **OPM `fast`** | **87.7** [85.8, 89.5] | 3.9K |
+| mem0 open-source SDK | 81.0 [78.8, 83.3] | 1.7K |
+| RAG | 75.7 [73.2, 78.1] | 1.9K |
 
-What these numbers mean, and what they don't:
-- **The research run and the package.** The headline runs used the research harness that the package was built from. On
-  the same ids, the shipped package scored the same as the research system: LoCoMo 300 88.3 vs 88.3, LongMemEval 100
-  88.0 vs 89.0. See the [product scorecard](evaluation/results/product_scorecard/PRODUCT_SCORECARD.md).
-- **mem0.** We ran mem0's open-source SDK ourselves, under mem0's own LoCoMo evaluation protocol and judge prompt, with
-  the same answer model. OPM − mem0 = +6.7 [+4.4, +8.9]. This is not mem0's managed platform.
-- **Other vendors.** Published LongMemEval and LoCoMo scores from other memory products are self-reported, from their own
-  setups, models and judges. They are not comparable with these numbers.
-- **Held-out vs all.** The LongMemEval design was developed on questions outside the held-out 350. The all-500 row
-  includes those development questions.
-- **Small models gain less.** With Gemma 4 E4B on one GPU (100 LongMemEval questions), `fast` scored 76 [67, 84] vs RAG 64.
-- **Abstention.** On BEAM's abstention category, OPM scores 63.6 vs RAG's 80.0 by the primary judge; by the cross
-  judge the gap is −4.3 [−10.0, 0.0]. See [Limitations](#limitations).
+OPM − mem0 = **+6.7 [+4.4, +8.9]** (129 vs 52 discordant questions, McNemar p = 1e-8).
+
+Two settings to know:
+- We used the mem0 protocol's retrieval setting of 10 memories per speaker, as in mem0's paper. mem0's current harness
+  retrieves 200.
+- mem0 states that its platform has optimizations the open-source SDK does not.
+
+### Next to mem0's published platform numbers
+
+mem0 publishes 92.5 on LoCoMo, 94.4 on LongMemEval and 64.1 on BEAM-1M for its managed platform. Here is what sits
+behind those numbers and ours:
+
+| | mem0 managed platform (published) | OPM open-source package |
+|---|---|---|
+| LoCoMo, all 1,540 questions (categories 1–4) | 92.5 | 89.4 [87.8, 90.8] |
+| LongMemEval, all 500 questions (OPM: the -S variant; mem0: variant not stated) | 94.4 | 90.2 [87.6, 92.6] |
+| BEAM-1M, 700 questions | 64.1 | **65.2** [62.5, 68.0] |
+| Answering model | not stated; its evaluation code defaults to GPT-5 | DeepSeek V4.1 Flash |
+| Judge | not stated (code default GPT-5); mem0's own CORRECT/WRONG prompt | Qwen3.8 Flash and DeepSeek, official prompts |
+| Tokens / query | about 7K with top-200 memories (what is counted is not stated) | 3.9K / 8.5K / 15.3K (full answer prompt) |
+| Open source | no; mem0 says the platform has optimizations not in the SDK | yes, Apache-2.0, the code you install |
+
+With a low-cost open model, the open-source package comes within 3–4 points of mem0's managed platform on LoCoMo and
+LongMemEval, and is level on BEAM-1M. The models, judge prompts and retrieval budgets differ, so this is context, not a
+controlled comparison. The controlled comparison is the same-model mem0 run above.
+
+What else to know:
+- **Research run and package.** The headline runs used the research harness that the package was built from. On the
+  same questions, the shipped package scores the same: LoCoMo 300 88.3 vs 88.3, LongMemEval 100 88.0 vs 89.0. See the
+  [product scorecard](evaluation/results/product_scorecard/PRODUCT_SCORECARD.md).
+- **Another answering model.** With Claude Haiku 5.5 answering (LongMemEval-S, all 500), OPM scores 90.6
+  [88.0, 93.0] and RAG 78.2.
+- **Held-out vs all.** The design was developed on questions outside the held-out sets. The "all" rows include those
+  development questions.
+- **Small models gain less.** With Gemma 4 E4B on one GPU (100 LongMemEval questions), `fast` scored 76 [67, 84] and RAG
+  64.
+- **Abstention.** On BEAM's abstention category, OPM scores 63.6 and RAG 80.0 by the primary judge. By the cross judge the
+  gap is −4.3 [−10.0, 0.0]. See [Limitations](#limitations).
 
 ## Practical scorecard
 
