@@ -6,10 +6,14 @@ Memories live in one SQLite file on your machine.
 
 ## 1. Install the package
 
-You need Python 3.10 or newer. `pip install opmem` will work once the package is published. Until then, install from
-source or from a wheel.
+You need Python 3.10 or newer. Install it from PyPI:
 
-From a clone of this repository:
+```
+pip install opmem
+opmem-mcp --help
+```
+
+Or from a clone of this repository:
 
 ```
 pip install .

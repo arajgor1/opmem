@@ -98,6 +98,22 @@ a session keeps the date of its first `add`.
 The first embedding downloads the model (about 65 MB) and loads it. After that it is cached on disk. In the MCP server,
 the first `remember` pays this cost.
 
+## Can I use it offline or behind a firewall?
+
+Yes, once the embedding model is on disk. On first use opmem downloads BAAI/bge-small-en-v1.5 (about 65 MB) from
+Hugging Face. A network that blocks Hugging Face gives this error: `Could not load model BAAI/bge-small-en-v1.5 from any
+source`. There are three ways around it:
+
+- **Pre-download on a machine with access**, then copy the cache folder across. This command fetches the model:
+  `python -c "from opmem.embed import FastEmbedder; FastEmbedder().embed_query('warm up')"`. The cache is
+  `%LOCALAPPDATA%\opmem\fastembed` on Windows and `~/.cache/opmem/fastembed` elsewhere.
+- **Point opmem at a folder you control.** Set `FASTEMBED_CACHE_PATH` to a directory that already holds the model, for
+  example a shared drive.
+- **Use an internal Hugging Face mirror.** Set `HF_ENDPOINT` to its URL, if your company runs one.
+
+Once the model is cached, storing and searching need no network. Only the model endpoint you configure for notes and
+`ask` is ever contacted.
+
 ## Can I run it in a server or for many users?
 
 The `user_id` argument keeps several users' memories apart inside one file, and the library is safe to share between

@@ -10,10 +10,10 @@ authors:
     given-names: Aaditya
 preferred-citation:
   type: article
-  title: "Origin-Paged Memory"
+  title: "Origin-Paged Memory: Treating Language-Model Context as Virtual Memory"
   authors:
     - family-names: Rajgor
       given-names: Aaditya
   year: 2026
   doi: "10.20944/preprints202611.1367.v1"
-  notes: "Preprint (Preprints.org), not peer reviewed."
+  notes: "Preprint (Preprints.org), version 1, not peer reviewed. The benchmark results in this repository will appear in version 2."

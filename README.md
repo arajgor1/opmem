@@ -60,7 +60,7 @@ How it works in detail: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 ## Install
 
 ```bash
-pip install opmem            # once published; until then: pip install path/to/opmem-0.1.0a2-py3-none-any.whl
+pip install opmem
 ```
 
 Requires Python 3.10+, on Windows, macOS or Linux. On first use it downloads a small embedding model
@@ -131,6 +131,9 @@ measured numbers: [docs/MODES.md](docs/MODES.md).
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks-dark.svg">
   <img alt="Benchmark scores with 95% confidence intervals: OPM, its first alpha, mem0 open-source and RAG with DeepSeek V4.1 Flash, plus mem0's published platform numbers" src="docs/assets/benchmarks-light.svg" width="860">
 </picture>
+
+The chart uses all questions, including those used during development, to match the question sets mem0 reports on.
+The held-out scores are in the table below.
 
 ### At a glance
 
@@ -285,7 +288,7 @@ benchmarks: [evaluation/README.md](evaluation/README.md).
 
 ```bibtex
 @article{rajgor2026opm,
-  title   = {Origin-Paged Memory},
+  title   = {Origin-Paged Memory: Treating Language-Model Context as Virtual Memory},
   author  = {Rajgor, Aaditya},
   year    = {2026},
   journal = {Preprints},
@@ -293,7 +296,8 @@ benchmarks: [evaluation/README.md](evaluation/README.md).
 }
 ```
 
-See also [CITATION.cff](CITATION.cff).
+See also [CITATION.cff](CITATION.cff). This DOI is version 1 of the preprint. The benchmark results in this README
+will appear in version 2; the citation will point there once it is posted.
 
 ## License
 

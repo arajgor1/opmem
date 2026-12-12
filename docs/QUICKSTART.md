@@ -15,10 +15,13 @@ This page gets you from nothing to a working memory in a few minutes:
 
 You need Python 3.10 or newer.
 
-`pip install opmem` will work once the package is published. It is not on PyPI yet, so install from source or from a
-wheel.
+Install it from PyPI:
 
-From a clone of this repository:
+```bash
+pip install opmem
+```
+
+Or from a clone of this repository:
 
 ```bash
 python -m venv .venv
