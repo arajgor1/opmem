@@ -35,7 +35,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pyyaml", "ruff==0.17.6", "build", "twine", "pre-commit"]
+dev = ["pytest", "pyyaml", "ruff==0.17.7", "build", "twine", "pre-commit"]
 eval = ["pyyaml"]
 
 [project.urls]
